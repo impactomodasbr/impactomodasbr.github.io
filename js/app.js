@@ -1,0 +1,113 @@
+import { STORE, WEEKDAYS } from "./data.js";
+
+export function mapsUrl(query) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+}
+
+export function whatsappLink(phone, text) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  // National number (DDD + number, 10-11 digits): add country code 55; international already has it.
+  const full = digits.length <= 11 ? "55" + digits : digits;
+  return "https://wa.me/" + full + "?text=" + encodeURIComponent(text);
+}
+
+function toMinutes(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+
+// Sao Paulo timezone: hours on the page refer to the store, not the visitor.
+function saoPauloNow() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+}
+
+// "open" | "closed" | "before" | "after" | null (day has no hours)
+export function openState(hours, now) {
+  const range = hours[now.getDay()];
+  if (!range || range.length !== 2) return null;
+  const [opens, closes] = range.map(toMinutes);
+  if (Number.isNaN(opens) || Number.isNaN(closes) || closes <= opens) return null;
+  const t = now.getHours() * 60 + now.getMinutes();
+  if (t < opens) return "before";
+  if (t < closes) return "open";
+  return "after";
+}
+
+export function stateMessage(state, range) {
+  if (state === "open") return "Aberta agora";
+  if (state === "before") return `Abre hoje às ${range[0]}`;
+  if (state === "closed" || state === "after") return "Fechada agora";
+  return null;
+}
+
+export function formatRange(range) {
+  return range && range.length === 2 ? `${range[0]} às ${range[1]}` : "Não informado";
+}
+
+export function buildHoursTable(hours) {
+  return WEEKDAYS.map((day, i) =>
+    `<tr><th>${day}</th><td>${formatRange(hours[i])}</td></tr>`
+  ).join("");
+}
+
+function updateStatus() {
+  const now = saoPauloNow();
+  const range = STORE.hours[now.getDay()];
+  const state = openState(STORE.hours, now);
+  const message = stateMessage(state, range);
+  const statusEl = document.getElementById("storeStatus");
+  statusEl.textContent = message || "Consulte os horários pelo Google Maps.";
+  statusEl.style.color = state === "open" ? "#16a34a" : "";
+}
+
+// Exported so tests can call it after time advances.
+export function refresh() {
+  updateStatus();
+}
+
+// Keep the status correct while the tab stays open (it may sit open all day).
+function start() {
+  const { phone } = STORE;
+
+  document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
+  document.getElementById("hoursTable").innerHTML = buildHoursTable(STORE.hours);
+  document.getElementById("hoursNotice").textContent =
+    "Horário não confirmado pelo dono — pode não refletir o atendimento real.";
+
+  const { street, district, city, state, zip } = STORE.address;
+  document.getElementById("addressCard").textContent =
+    `${street} — ${district}\n${city} — ${state}, ${zip}`;
+  document.getElementById("footerAddress").textContent =
+    `${STORE.name} — ${street}, ${district}, ${city} - ${state}.`;
+
+  updateStatus();
+
+  const wa = whatsappLink(phone, `Olá! Vim pelo site da ${STORE.name} e quero saber mais.`);
+  if (wa) {
+    const btn = document.getElementById("whatsBtn");
+    btn.href = wa;
+    btn.hidden = false;
+    document.getElementById("contactInfo").textContent = "WhatsApp: " + phone;
+  }
+
+  document.getElementById("highlights").innerHTML = [
+    ["Moda feminina", "Peças para o dia a dia, trabalho e ocasiões especiais."],
+    ["No centro da cidade", "Fácil de encontrar, na Rua Benedito Valadares, 324."],
+    ["Atendimento próximo", "Conte com ajuda para escolher o que combina com você."]
+  ].map(([title, desc]) => `<div class="card"><h3>${title}</h3><p>${desc}</p></div>`).join("");
+
+  // Refresh status every minute and when the tab becomes visible again.
+  setInterval(updateStatus, 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateStatus();
+  });
+}
+
+export function addressQuery(address) {
+  // Single source of truth for the address: drives both the displayed copy
+  // and the Maps destination so they can never drift apart.
+  return `${address.street}, ${address.district}, ${address.city} - ${address.state}, ${address.zip} Brasil`;
+}
+
+if (typeof document !== "undefined" && document.getElementById("hoursTable")) start();

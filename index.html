@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impacto Modas | Loja de roupas no centro de Pará de Minas - MG</title>
+<meta name="description" content="Impacto Modas: loja de roupas femininas no centro de Pará de Minas - MG. Veja peças, horários de funcionamento e como chegar.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #1c1917;
+    --muted: #6b6560;
+    --line: #e7e2dc;
+    --bg: #fdfcfa;
+    --card: #ffffff;
+    --brand: #b03a48;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f3efe9;
+      --muted: #a49b93;
+      --line: #2f2b27;
+      --bg: #17150f;
+      --card: #201d18;
+      --brand: #f08c9a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  header img { width: 40px; height: 40px; }
+  nav { margin-left: auto; display: flex; gap: 18px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  nav a:hover { color: var(--ink); }
+  .hero { padding: 56px 0 40px; }
+  .hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; }
+  .hero p { color: var(--muted); max-width: 46ch; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn[hidden] { display: none !important; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.3rem; margin: 0 0 20px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/icon.svg" alt="Logo Impacto Modas">
+    <b>Impacto Modas</b>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#horarios">Horários</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Roupas com personalidade no centro de Pará de Minas</h1>
+      <p>A Impacto Modas é uma loja de roupas com peças escolhidas para o dia a dia e para ocasiões especiais. Venha nos visitar e conferir as novidades.</p>
+      <div class="btns">
+        <a class="btn primary" id="routeBtn">Ver rota no Maps</a>
+        <a class="btn ghost" id="whatsBtn" hidden>Falar no WhatsApp</a>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <h2>Sobre a loja</h2>
+      <div class="grid" id="highlights"></div>
+    </section>
+
+    <section id="horarios">
+      <h2>Horários de funcionamento</h2>
+      <table>
+        <tbody id="hoursTable"></tbody>
+      </table>
+      <p id="hoursNotice"></p>
+      <p id="storeStatus"></p>
+    </section>
+
+    <section id="contato">
+      <h2>Contato e localização</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Endereço</h3>
+          <p id="addressCard"></p>
+        </div>
+        <div class="card">
+          <h3>Telefone e redes</h3>
+          <p id="contactInfo">Em breve divulgaremos telefone e WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerAddress"></p>
+  </footer>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

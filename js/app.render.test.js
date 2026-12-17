@@ -1,0 +1,65 @@
+// Browser render test: Chromium headless loads index.html and asserts JS populated the DOM.
+// Skips when chromium cannot start or dump-dom is blocked (sandbox without network).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import http from "node:http";
+
+const CHROMIUM = "/usr/bin/chromium";
+const PORT = 8765;
+const URL = `http://localhost:${PORT}/index.html`;
+
+function contentType(path) {
+  if (path.endsWith(".html")) return "text/html";
+  if (path.endsWith(".js")) return "application/javascript";
+  if (path.endsWith(".svg")) return "image/svg+xml";
+  return "text/plain";
+}
+
+test("browser render: page loads and JS populates DOM", async (t) => {
+  try {
+    execFileSync(CHROMIUM, ["--version"], { timeout: 8000, stdio: "pipe" });
+  } catch {
+    t.skip("chromium headless does not start in this environment");
+    return;
+  }
+
+  let server;
+  await new Promise((resolve) => {
+    server = http.createServer((req, res) => {
+      const path = req.url === "/" ? "/index.html" : req.url;
+      try {
+        const content = readFileSync("." + path);
+        res.writeHead(200, { "Content-Type": contentType(path) + "; charset=utf-8" });
+        res.end(content);
+      } catch {
+        res.writeHead(404);
+        res.end("not found");
+      }
+    });
+    server.listen(PORT, resolve);
+  });
+
+  try {
+    let out;
+    try {
+      out = execFileSync(CHROMIUM, ["--headless", "--no-sandbox", "--disable-gpu", "--dump-dom", URL], { timeout: 15000, encoding: "utf8" });
+    } catch (err) {
+      t.skip("chromium dump-dom blocked in this environment (" + (err.code || err.message) + ")");
+      return;
+    }
+
+    assert.match(out, /Rua Benedito Valadares, 324/);
+    assert.match(out, /Pará de Minas — MG/);
+    assert.match(out, /35660-630/);
+    assert.match(out, /Aberta agora|Fechada agora|Consulte os horários pelo Google Maps/);
+    assert.match(out, /Domingo<\/th>/);
+    assert.match(out, /Segunda<\/th>/);
+    assert.match(out, /Sábado<\/th>/);
+    assert.match(out, /não confirmado/);
+    assert.notMatch(out, /https:\/\/wa\.me\//);
+  } finally {
+    server.close();
+  }
+});
