@@ -58,7 +58,6 @@ function updateStatus() {
   const message = stateMessage(state, range);
   const statusEl = document.getElementById("storeStatus");
   statusEl.textContent = message || "Consulte os horários pelo Google Maps.";
-  statusEl.style.color = state === "open" ? "#16a34a" : "";
 }
 
 // Exported so tests can call it after time advances.

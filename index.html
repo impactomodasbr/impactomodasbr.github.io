@@ -8,57 +8,213 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
   :root {
-    --ink: #1c1917;
-    --muted: #6b6560;
-    --line: #e7e2dc;
-    --bg: #fdfcfa;
+    --ink: #24191b;
+    --muted: #74696a;
+    --line: #eadfe1;
+    --bg: #fbf8f7;
     --card: #ffffff;
-    --brand: #b03a48;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #f3efe9;
-      --muted: #a49b93;
-      --line: #2f2b27;
-      --bg: #17150f;
-      --card: #201d18;
-      --brand: #f08c9a;
-    }
+    --brand: #922f43;
+    --brand-dark: #651f30;
+    --blush: #f2dfe2;
+    --gold: #c89a57;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  header { display: flex; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  header img { width: 40px; height: 40px; }
-  nav { margin-left: auto; display: flex; gap: 18px; }
-  nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
-  nav a:hover { color: var(--ink); }
-  .hero { padding: 56px 0 40px; }
-  .hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; }
-  .hero p { color: var(--muted); max-width: 46ch; margin: 0 0 24px; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header img { width: 46px; height: 46px; border-radius: 13px; }
+  .brand { letter-spacing: .02em; }
+  nav { margin-left: auto; display: flex; gap: 30px; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 650;
+  }
+  nav a:hover { color: var(--brand); }
+  .hero {
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    align-items: center;
+    gap: 54px;
+    padding: 48px 0 72px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--brand);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    max-width: 700px;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.2rem, 7vw, 5.8rem);
+    line-height: .96;
+    letter-spacing: -.055em;
+  }
+  .hero h1 em { color: var(--brand); font-weight: inherit; }
+  .hero-copy {
+    max-width: 560px;
+    margin: 26px 0 30px;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .95rem; }
-  .btn.primary { background: var(--brand); color: #fff; }
-  .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 21px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 750;
+    font-size: .92rem;
+  }
+  .btn.primary { background: var(--brand); color: #fff; box-shadow: 0 12px 28px rgba(146, 47, 67, .18); }
+  .btn.primary:hover { background: var(--brand-dark); }
+  .btn.ghost { border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--ink); }
   .btn[hidden] { display: none !important; }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.3rem; margin: 0 0 20px; }
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .hero-art {
+    position: relative;
+    min-height: 470px;
+    border-radius: 220px 220px 28px 28px;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.25), transparent 45%),
+      var(--brand);
+    overflow: hidden;
+  }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    right: -70px;
+    top: -65px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+  }
+  .monogram {
+    position: absolute;
+    inset: 58px 42px 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.52);
+    border-radius: 180px 180px 16px 16px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(7rem, 15vw, 11rem);
+    line-height: 1;
+  }
+  .monogram small {
+    position: absolute;
+    bottom: 32px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .28em;
+  }
+  section { padding: 82px 0; border-top: 1px solid var(--line); }
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -.035em;
+  }
+  .section-kicker { color: var(--brand); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+  .card {
+    min-height: 190px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px;
+  }
+  .card h3 { margin: 0 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .hours-layout { display: grid; grid-template-columns: 1.3fr .7fr; gap: 16px; }
+  .hours-card { padding: 12px 28px; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 500; }
-  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  th, td { height: 48px; text-align: left; border-bottom: 1px solid var(--line); }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  th { font-weight: 650; }
+  td { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .status-card {
+    background: var(--brand);
+    color: #fff;
+  }
+  .status-card h3 { color: #fff; }
+  .status-card p { color: rgba(255,255,255,.78); }
+  #storeStatus { color: #fff; font-size: 1.25rem; font-weight: 800; }
+  #hoursNotice { margin: 18px 0 0; color: var(--muted); font-size: .85rem; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px 0 38px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  footer p { margin: 0; }
+  @media (max-width: 820px) {
+    .wrap { width: min(100% - 32px, 1120px); }
+    header { height: 70px; }
+    nav { gap: 16px; }
+    nav a:first-child { display: none; }
+    .hero { min-height: auto; grid-template-columns: 1fr; gap: 36px; padding: 38px 0 56px; }
+    .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
+    .hero-art { min-height: 360px; border-radius: 180px 180px 24px 24px; }
+    .monogram { inset: 44px 36px 34px; }
+    section { padding: 58px 0; }
+    .grid { grid-template-columns: 1fr; }
+    .hours-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    nav a:nth-child(2) { display: none; }
+    .brand { font-size: .95rem; }
+    .hero-copy { font-size: 1rem; }
+    .btns { display: grid; }
+    .btn { width: 100%; }
+    .hero-art { min-height: 320px; }
+    .section-head { align-items: start; flex-direction: column; }
+    footer { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img src="assets/icon.svg" alt="Logo Impacto Modas">
-    <b>Impacto Modas</b>
+    <b class="brand">Impacto Modas</b>
     <nav>
       <a href="#sobre">Sobre</a>
       <a href="#horarios">Horários</a>
@@ -68,30 +224,52 @@
 
   <main>
     <div class="hero">
-      <h1>Roupas com personalidade no centro de Pará de Minas</h1>
-      <p>A Impacto Modas é uma loja de roupas com peças escolhidas para o dia a dia e para ocasiões especiais. Venha nos visitar e conferir as novidades.</p>
-      <div class="btns">
-        <a class="btn primary" id="routeBtn">Ver rota no Maps</a>
-        <a class="btn ghost" id="whatsBtn" hidden>Falar no WhatsApp</a>
+      <div>
+        <span class="eyebrow">Pará de Minas · MG</span>
+        <h1>Seu estilo,<br><em>seu impacto.</em></h1>
+        <p class="hero-copy">Peças escolhidas para acompanhar você em todos os momentos: do dia a dia às ocasiões especiais.</p>
+        <div class="btns">
+          <a class="btn primary" id="routeBtn">Ver rota no Maps</a>
+          <a class="btn ghost" id="whatsBtn" hidden>Falar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Impacto Modas">
+        <div class="monogram">IM<small>MODA FEMININA</small></div>
       </div>
     </div>
 
     <section id="sobre">
-      <h2>Sobre a loja</h2>
+      <div class="section-head">
+        <h2>Um toque a mais no seu visual</h2>
+        <span class="section-kicker">Sobre a loja</span>
+      </div>
       <div class="grid" id="highlights"></div>
     </section>
 
     <section id="horarios">
-      <h2>Horários de funcionamento</h2>
-      <table>
-        <tbody id="hoursTable"></tbody>
-      </table>
-      <p id="hoursNotice"></p>
-      <p id="storeStatus"></p>
+      <div class="section-head">
+        <h2>Quando você pode nos visitar</h2>
+        <span class="section-kicker">Horários</span>
+      </div>
+      <div class="hours-layout">
+        <div class="card hours-card">
+          <table>
+            <tbody id="hoursTable"></tbody>
+          </table>
+        </div>
+        <div class="card status-card">
+          <h3>Agora na loja</h3>
+          <p id="storeStatus"></p>
+          <p id="hoursNotice"></p>
+        </div>
+      </div>
     </section>
 
     <section id="contato">
-      <h2>Contato e localização</h2>
+      <div class="section-head">
+        <h2>Venha nos fazer uma visita</h2>
+        <span class="section-kicker">Contato</span>
+      </div>
       <div class="grid">
         <div class="card">
           <h3>Endereço</h3>
