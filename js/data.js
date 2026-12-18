@@ -1,4 +1,3 @@
-// Central store data: change address, phone and hours here.
 export const STORE = {
   name: "Impacto Modas",
   category: "Moda e calçados",
