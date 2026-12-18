@@ -58,7 +58,6 @@ function updateStatus() {
   const message = stateMessage(state, range);
   const statusEl = document.getElementById("storeStatus");
   statusEl.textContent = message || "Consulte os horários pelo Google Maps.";
-  statusEl.style.color = state === "open" ? "#16a34a" : "";
 }
 
 // Exported so tests can call it after time advances.
@@ -92,7 +91,7 @@ function start() {
   }
 
   document.getElementById("highlights").innerHTML = [
-    ["Moda feminina", "Peças para o dia a dia, trabalho e ocasiões especiais."],
+    ["Moda", "Peças para o dia a dia, trabalho e ocasiões especiais."],
     ["No centro da cidade", "Fácil de encontrar, na Rua Benedito Valadares, 324."],
     ["Atendimento próximo", "Conte com ajuda para escolher o que combina com você."]
   ].map(([title, desc]) => `<div class="card"><h3>${title}</h3><p>${desc}</p></div>`).join("");

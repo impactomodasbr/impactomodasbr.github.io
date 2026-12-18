@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-labelledby="title">
+  <title id="title">Impacto Moda-Calçados</title>
+  <g fill="none" stroke="#008b8d" stroke-linecap="round" transform="translate(280 0) scale(.68 .58) translate(-280 0)">
+    <path d="M280 15c-43 0-77 34-77 77 0 32 19 59 47 71-15-12-24-30-24-50 0-36 29-65 65-65s65 29 65 65c0 20-9 38-23 50 27-12 46-39 46-71 0-43-35-77-77-77z" stroke-width="15"/>
+    <path d="M280 61c-18 0-32 14-32 32 0 14 9 26 21 30-7-5-11-13-11-22 0-13 10-23 23-23s23 10 23 23c0 9-4 17-11 22 13-4 22-16 22-30 0-18-15-32-35-32z" stroke-width="7"/>
+  </g>
+  <text x="280" y="166" fill="#008b8d" font-family="Arial, Helvetica, sans-serif" font-size="77" font-weight="800" letter-spacing="-5" text-anchor="middle" textLength="410" lengthAdjust="spacingAndGlyphs">impact<tspan fill="#f4a51c">o</tspan></text>
+  <path d="M90 178h380" stroke="#008b8d" stroke-width="3"/>
+  <text x="280" y="210" fill="#008b8d" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle">moda·calçados</text>
+</svg>

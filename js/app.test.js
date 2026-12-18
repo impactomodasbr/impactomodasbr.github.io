@@ -1,6 +1,7 @@
 // Tests: node --test js/app.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   mapsUrl,
   whatsappLink,
@@ -11,6 +12,20 @@ import {
   addressQuery
 } from "./app.js";
 import { STORE, WEEKDAYS } from "./data.js";
+
+test("page uses the accessible Impacto Moda-Calçados SVG logo", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const logoImage = html.match(/<img src="(assets\/logo\.svg)" alt="([^"]+)">/);
+
+  assert.ok(logoImage, "page header should reference the SVG logo");
+  assert.equal(logoImage[2], "Impacto Moda-Calçados");
+
+  const logo = readFileSync(new URL(`../${logoImage[1]}`, import.meta.url), "utf8");
+  assert.match(logo, /<svg\b[^>]*viewBox="0 0 560 220"/);
+  assert.match(logo, /<title[^>]*>Impacto Moda-Calçados<\/title>/);
+  assert.match(logo, /moda·calçados/);
+  assert.match(logo, /fill="#f4a51c"/);
+});
 
 // 2026-12-17 is a Thursday (day 4); d offsets days from it.
 const day = (d, h, m) => new Date(2026, 11, 17 + d, h, m);
