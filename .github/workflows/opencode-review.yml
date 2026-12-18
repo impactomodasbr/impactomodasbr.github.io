@@ -1,0 +1,152 @@
+name: OpenCode Review
+
+# Revisión automática de PRs con OpenCode Review (OCR), usando el workflow
+# reutilizable de ruuuberth/engineering-standards (el mismo que ya usan
+# pss-client, pss-mcp, ruuuberth-acode y wireguard-switch).
+#
+# Por qué `workflow_run` y no `pull_request_target`: GitHub no resuelve un
+# workflow reutilizable de OTRO repositorio bajo `pull_request_target` (el run
+# falla con startup_failure). `workflow_run` sí lo resuelve y mantiene el
+# acceso a los secrets del repo consumidor.
+#
+# Requisitos (Settings -> Secrets and variables -> Actions):
+#   secret    OCR_LLM_URL            Endpoint del proveedor LLM
+#   secret    OCR_LLM_AUTH_TOKEN     Token del proveedor
+#   variable  OCR_LLM_MODEL          Modelo (p. ej. nvidia/nemotron-3.5-super-vl-120b-a12b)
+#   variable  OCR_LLM_USE_ANTHROPIC  'true' para Anthropic; 'false' para OpenAI-compatible
+#
+# Relanzar a mano: comenta `/open-code-review` en el PR (solo OWNER, MEMBER o
+# COLLABORATOR). El workflow debe estar en la rama por defecto para que
+# `workflow_run` e `issue_comment` se disparen.
+
+on:
+  workflow_run:
+    workflows: ["tests"]
+    types: [completed]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# Los eventos que no disparan revisión caen en un grupo único por run y no
+# cancelan una revisión en curso. Los que sí disparan comparten grupo por PR.
+concurrency:
+  group: >-
+    ${{
+      (
+        (
+          github.event_name == 'workflow_run'
+          && github.event.workflow_run.event == 'pull_request'
+        )
+        || (
+          github.event_name == 'issue_comment'
+          && github.event.issue.pull_request
+          && github.event.comment.user.type != 'Bot'
+          && (
+            github.event.comment.author_association == 'MEMBER'
+            || github.event.comment.author_association == 'OWNER'
+            || github.event.comment.author_association == 'COLLABORATOR'
+          )
+          && startsWith(github.event.comment.body, '/open-code-review')
+        )
+      )
+      && format(
+        'ocr-{0}',
+        github.event.workflow_run.pull_requests[0].number
+        || github.event.issue.number
+        || github.event.workflow_run.id
+      )
+      || format('noop-{0}', github.run_id)
+    }}
+  cancel-in-progress: true
+
+jobs:
+  # El workflow reutilizable exige los secrets, pero GitHub no permite
+  # comprobarlos en el `if` de un job. Este preflight los lee como variables de
+  # entorno y publica un output booleano; si faltan, la revisión se omite en
+  # lugar de fallar en cada PR. No imprime ningún valor.
+  preflight:
+    name: Check OCR configuration
+    if: >-
+      (
+        github.event_name == 'workflow_run'
+        && github.event.workflow_run.event == 'pull_request'
+      )
+      || (
+        github.event_name == 'issue_comment'
+        && github.event.issue.pull_request
+        && github.event.comment.user.type != 'Bot'
+        && (
+          github.event.comment.author_association == 'MEMBER'
+          || github.event.comment.author_association == 'OWNER'
+          || github.event.comment.author_association == 'COLLABORATOR'
+        )
+        && startsWith(github.event.comment.body, '/open-code-review')
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - name: Check required secrets and variables
+        id: check
+        shell: bash
+        env:
+          URL: ${{ secrets.OCR_LLM_URL }}
+          TOKEN: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
+          MODEL: ${{ vars.OCR_LLM_MODEL }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ -n "$URL" ]] || missing+=("OCR_LLM_URL")
+          [[ -n "$TOKEN" ]] || missing+=("OCR_LLM_AUTH_TOKEN")
+          [[ -n "$MODEL" ]] || missing+=("OCR_LLM_MODEL")
+          if (( ${#missing[@]} )); then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=OpenCode Review no configurado::Faltan ${missing[*]}. Añádelos en Settings -> Secrets and variables -> Actions."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  review:
+    name: OpenCode Review
+    needs: preflight
+    if: >-
+      needs.preflight.outputs.configured == 'true'
+      && (
+        (
+          github.event_name == 'workflow_run'
+          && github.event.workflow_run.event == 'pull_request'
+        )
+        || (
+          github.event_name == 'issue_comment'
+          && github.event.issue.pull_request
+          && github.event.comment.user.type != 'Bot'
+          && (
+            github.event.comment.author_association == 'MEMBER'
+            || github.event.comment.author_association == 'OWNER'
+            || github.event.comment.author_association == 'COLLABORATOR'
+          )
+          && startsWith(github.event.comment.body, '/open-code-review')
+        )
+      )
+    uses: ruuuberth/engineering-standards/.github/workflows/opencode-review.yml@v1.0.1
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      llm-model: ${{ vars.OCR_LLM_MODEL }}
+      llm-use-anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
+      language: Spanish
+      effort: low
+      review-concurrency: "2"
+      background: >-
+        Sitio estático de una tienda de moda (HTML + JavaScript vanilla con
+        módulos ES, sin build ni dependencias). Datos de la tienda en js/data.js
+        y pruebas con `node --test js/app.test.js`. Interfaz en portugués,
+        código en inglés.
+    secrets:
+      OCR_LLM_URL: ${{ secrets.OCR_LLM_URL }}
+      OCR_LLM_AUTH_TOKEN: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
