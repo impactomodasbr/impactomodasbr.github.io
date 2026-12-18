@@ -47,7 +47,7 @@ export function formatRange(range) {
 
 export function buildHoursTable(hours) {
   return WEEKDAYS.map((day, i) =>
-    `<tr><th>${day}</th><td>${formatRange(hours[i])}</td></tr>`
+    `<tr><th>${day}</th><td>${formatRange(hours[(i + 1) % 7])}</td></tr>`
   ).join("");
 }
 
@@ -72,7 +72,7 @@ function start() {
   document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
   document.getElementById("hoursTable").innerHTML = buildHoursTable(STORE.hours);
   document.getElementById("hoursNotice").textContent =
-    "Horário não confirmado pelo dono — pode não refletir o atendimento real.";
+    "Horários de funcionamento da loja.";
 
   const { street, district, city, state, zip } = STORE.address;
   document.getElementById("addressCard").textContent =

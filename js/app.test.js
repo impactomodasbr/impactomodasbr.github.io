@@ -36,13 +36,19 @@ test("openState: open inside the hours", () => {
 
 test("openState: before opening and after closing", () => {
   assert.equal(openState(STORE.hours, day(0, 8, 30)), "before");
-  assert.equal(openState(STORE.hours, day(0, 18, 0)), "after");
+  assert.equal(openState(STORE.hours, day(0, 18, 29)), "open");
+  assert.equal(openState(STORE.hours, day(0, 18, 30)), "after");
 });
 
-test("openState: day without hours returns null", () => {
-  const saturday = new Date(2026, 11, 19, 12, 0);
+test("openState: weekend hours are available", () => {
+  const saturday = new Date(2026, 11, 19, 15, 59);
+  const sunday = new Date(2026, 11, 20, 12, 59);
   assert.equal(saturday.getDay(), 6);
-  assert.equal(openState(STORE.hours, saturday), null);
+  assert.equal(sunday.getDay(), 0);
+  assert.equal(openState(STORE.hours, saturday), "open");
+  assert.equal(openState(STORE.hours, sunday), "open");
+  assert.equal(openState(STORE.hours, new Date(2026, 11, 19, 16, 0)), "after");
+  assert.equal(openState(STORE.hours, new Date(2026, 11, 20, 13, 0)), "after");
 });
 
 test("openState: invalid range must not report open", () => {
@@ -64,11 +70,19 @@ test("formatRange: closed day and day with hours", () => {
   assert.equal(formatRange(["09:00", "18:00"]), "09:00 às 18:00");
 });
 
-test("buildHoursTable: seven days, closed day shown as not informed", () => {
+test("buildHoursTable: seven days sorted Monday to Sunday with confirmed hours", () => {
   const html = buildHoursTable(STORE.hours);
   assert.equal((html.match(/<tr>/g) || []).length, 7);
-  assert.match(html, /Domingo<\/th><td>Não informado/);
-  assert.match(html, /Segunda<\/th><td>09:00 às 18:00/);
+  assert.ok(html.indexOf("Segunda") < html.indexOf("Terça"));
+  assert.ok(html.indexOf("Terça") < html.indexOf("Quarta"));
+  assert.ok(html.indexOf("Quarta") < html.indexOf("Quinta"));
+  assert.ok(html.indexOf("Quinta") < html.indexOf("Sexta"));
+  assert.ok(html.indexOf("Sexta") < html.indexOf("Sábado"));
+  assert.ok(html.indexOf("Sábado") < html.indexOf("Domingo"));
+  assert.match(html, /Segunda<\/th><td>09:00 às 22:00/);
+  assert.match(html, /Quinta<\/th><td>09:00 às 18:30/);
+  assert.match(html, /Sábado<\/th><td>09:00 às 16:00/);
+  assert.match(html, /Domingo<\/th><td>09:00 às 13:00/);
 });
 
 test("whatsappLink: valid, empty and junk become null", () => {
@@ -103,4 +117,13 @@ test("addressQuery: builds Maps query from central address", () => {
 test("data: a week always has seven hour entries", () => {
   assert.equal(Object.keys(STORE.hours).length, 7);
   assert.equal(WEEKDAYS.length, 7);
+  assert.deepEqual(STORE.hours, {
+    0: ["09:00", "13:00"],
+    1: ["09:00", "22:00"],
+    2: ["09:00", "22:00"],
+    3: ["09:00", "22:00"],
+    4: ["09:00", "18:30"],
+    5: ["09:00", "18:30"],
+    6: ["09:00", "16:00"]
+  });
 });

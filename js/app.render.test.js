@@ -57,7 +57,9 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.match(out, /Domingo<\/th>/);
     assert.match(out, /Segunda<\/th>/);
     assert.match(out, /Sábado<\/th>/);
-    assert.match(out, /não confirmado/);
+    assert.ok(out.indexOf("Segunda</th>") < out.indexOf("Domingo</th>"));
+    assert.match(out, /Segunda<\/th><td>09:00 às 22:00/);
+    assert.match(out, /Domingo<\/th><td>09:00 às 13:00/);
     assert.notMatch(out, /https:\/\/wa\.me\//);
   } finally {
     server.close();
