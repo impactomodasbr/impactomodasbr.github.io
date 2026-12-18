@@ -61,7 +61,8 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.match(out, /Segunda<\/th><td>09:00 às 22:00/);
     assert.match(out, /Domingo<\/th><td>09:00 às 13:00/);
     assert.match(out, /id="storeCategory">MODA E CALÇADOS/);
-    assert.match(out, /id="storeRating">4,8 · 21 avaliações no Google/);
+    assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Impacto/);
+    assert.notMatch(out, /storeRating/);
     assert.notMatch(out, /https:\/\/wa\.me\//);
   } finally {
     server.close();

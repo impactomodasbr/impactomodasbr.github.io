@@ -1,8 +1,8 @@
 export const STORE = {
   name: "Impacto Modas",
   category: "Moda e calçados",
-  rating: 4.8,
-  reviewCount: 21,
+  // Query used by both the Maps link and the embedded card, so they cannot drift.
+  mapsQuery: "Impacto Modas, Rua Benedito Valadares, 324, Pará de Minas - MG",
   phone: "",
   instagram: "",
   address: {

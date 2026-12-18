@@ -45,12 +45,10 @@ export function formatRange(range) {
   return range && range.length === 2 ? `${range[0]} às ${range[1]}` : "Não informado";
 }
 
-export function formatRating(score, reviewCount) {
-  const formattedScore = new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1
-  }).format(score);
-  return `${formattedScore} · ${reviewCount} avaliações no Google`;
+export function mapsEmbedUrl(query) {
+  const trimmed = String(query || "").trim();
+  if (!trimmed) return "";
+  return "https://maps.google.com/maps?q=" + encodeURIComponent(trimmed) + "&output=embed";
 }
 
 export function buildHoursTable(hours) {
@@ -79,7 +77,13 @@ function start() {
 
   document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
   document.getElementById("storeCategory").textContent = STORE.category.toLocaleUpperCase("pt-BR");
-  document.getElementById("storeRating").textContent = formatRating(STORE.rating, STORE.reviewCount);
+  const embedUrl = mapsEmbedUrl(STORE.mapsQuery);
+  if (embedUrl) {
+    document.getElementById("mapsEmbed").src = embedUrl;
+  } else {
+    document.getElementById("mapsEmbed").remove();
+    document.getElementById("mapsNote").remove();
+  }
   document.getElementById("hoursTable").innerHTML = buildHoursTable(STORE.hours);
   document.getElementById("hoursNotice").textContent =
     "Horários de funcionamento da loja.";

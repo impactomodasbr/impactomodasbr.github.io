@@ -8,7 +8,7 @@ import {
   openState,
   stateMessage,
   formatRange,
-  formatRating,
+  mapsEmbedUrl,
   buildHoursTable,
   addressQuery
 } from "./app.js";
@@ -71,8 +71,22 @@ test("formatRange: closed day and day with hours", () => {
   assert.equal(formatRange(["09:00", "18:00"]), "09:00 às 18:00");
 });
 
-test("formatRating: uses Portuguese decimal separator and review count", () => {
-  assert.equal(formatRating(4.8, 21), "4,8 · 21 avaliações no Google");
+test("mapsEmbedUrl: builds the embed url with an encoded, whole query", () => {
+  assert.equal(
+    mapsEmbedUrl("Impacto Modas, Rua Benedito Valadares, 324, Pará de Minas - MG"),
+    "https://maps.google.com/maps?q=Impacto%20Modas%2C%20Rua%20Benedito%20Valadares%2C%20324%2C%20Par%C3%A1%20de%20Minas%20-%20MG&output=embed"
+  );
+  assert.match(mapsEmbedUrl(STORE.mapsQuery), /maps\.google\.com\/maps\?q=/);
+  assert.match(mapsEmbedUrl(STORE.mapsQuery), /output=embed$/);
+});
+
+test("mapsEmbedUrl: empty, blank or missing query yields no url", () => {
+  // An empty q= would load Google Maps with no place, so it must yield "" and the
+  // caller drops the iframe instead of shipping a useless frame.
+  assert.equal(mapsEmbedUrl(""), "");
+  assert.equal(mapsEmbedUrl("   "), "");
+  assert.equal(mapsEmbedUrl(undefined), "");
+  assert.equal(mapsEmbedUrl(null), "");
 });
 
 test("buildHoursTable: seven days sorted Monday to Sunday with confirmed hours", () => {
@@ -123,8 +137,9 @@ test("data: a week always has seven hour entries", () => {
   assert.equal(Object.keys(STORE.hours).length, 7);
   assert.equal(WEEKDAYS.length, 7);
   assert.equal(STORE.category, "Moda e calçados");
-  assert.equal(STORE.rating, 4.8);
-  assert.equal(STORE.reviewCount, 21);
+  assert.equal(STORE.mapsQuery, "Impacto Modas, Rua Benedito Valadares, 324, Pará de Minas - MG");
+  assert.equal(STORE.rating, undefined);
+  assert.equal(STORE.reviewCount, undefined);
   assert.deepEqual(STORE.hours, {
     0: ["09:00", "13:00"],
     1: ["09:00", "22:00"],

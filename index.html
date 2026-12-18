@@ -76,16 +76,6 @@
     color: var(--muted);
     font-size: 1.08rem;
   }
-  .store-rating {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: -12px 0 24px;
-    color: var(--muted);
-    font-size: .92rem;
-    font-weight: 650;
-  }
-  .store-rating span:first-child { color: var(--accent); font-size: 1.2rem; }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     min-height: 50px;
@@ -140,6 +130,22 @@
     font-size: .72rem;
     font-weight: 800;
     letter-spacing: .28em;
+  }
+  .maps-embed {
+    padding: 12px;
+    display: flex;
+  }
+  .maps-embed iframe {
+    width: 100%;
+    height: 340px;
+    border: 0;
+    border-radius: 10px;
+  }
+  .maps-note {
+    margin: 0 0 4px;
+    padding: 0 16px;
+    color: var(--muted);
+    font-size: .85rem;
   }
   section { padding: 82px 0; border-top: 1px solid var(--line); }
   .section-head {
@@ -235,7 +241,6 @@
         <span class="eyebrow">Pará de Minas · MG</span>
         <h1>Seu estilo,<br><em>seu impacto.</em></h1>
         <p class="hero-copy">Peças escolhidas para acompanhar você em todos os momentos: do dia a dia às ocasiões especiais.</p>
-        <p class="store-rating"><span aria-hidden="true">★</span><span id="storeRating"></span></p>
         <div class="btns">
           <a class="btn primary" id="routeBtn">Ver rota no Maps</a>
           <a class="btn ghost" id="whatsBtn" hidden>Falar no WhatsApp</a>
@@ -287,6 +292,10 @@
           <h3>Telefone e redes</h3>
           <p id="contactInfo">Em breve divulgaremos telefone e WhatsApp.</p>
         </div>
+      </div>
+      <p class="maps-note" id="mapsNote">Avaliações e demais dados do Google, sempre atualizados:</p>
+      <div class="card maps-embed">
+        <iframe id="mapsEmbed" title="Impacto Modas no Google Maps" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </div>
     </section>
   </main>
