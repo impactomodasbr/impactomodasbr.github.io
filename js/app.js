@@ -45,6 +45,14 @@ export function formatRange(range) {
   return range && range.length === 2 ? `${range[0]} às ${range[1]}` : "Não informado";
 }
 
+export function formatRating(score, reviewCount) {
+  const formattedScore = new Intl.NumberFormat("pt-BR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  }).format(score);
+  return `${formattedScore} · ${reviewCount} avaliações no Google`;
+}
+
 export function buildHoursTable(hours) {
   return WEEKDAYS.map((day, i) =>
     `<tr><th>${day}</th><td>${formatRange(hours[(i + 1) % 7])}</td></tr>`
@@ -70,6 +78,8 @@ function start() {
   const { phone } = STORE;
 
   document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
+  document.getElementById("storeCategory").textContent = STORE.category.toLocaleUpperCase("pt-BR");
+  document.getElementById("storeRating").textContent = formatRating(STORE.rating, STORE.reviewCount);
   document.getElementById("hoursTable").innerHTML = buildHoursTable(STORE.hours);
   document.getElementById("hoursNotice").textContent =
     "Horários de funcionamento da loja.";
@@ -91,7 +101,7 @@ function start() {
   }
 
   document.getElementById("highlights").innerHTML = [
-    ["Moda", "Peças para o dia a dia, trabalho e ocasiões especiais."],
+    [STORE.category, "Peças para o dia a dia, trabalho e ocasiões especiais."],
     ["No centro da cidade", "Fácil de encontrar, na Rua Benedito Valadares, 324."],
     ["Atendimento próximo", "Conte com ajuda para escolher o que combina com você."]
   ].map(([title, desc]) => `<div class="card"><h3>${title}</h3><p>${desc}</p></div>`).join("");

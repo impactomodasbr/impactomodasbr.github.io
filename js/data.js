@@ -1,6 +1,9 @@
 // Central store data: change address, phone and hours here.
 export const STORE = {
   name: "Impacto Modas",
+  category: "Moda e calçados",
+  rating: 4.8,
+  reviewCount: 21,
   phone: "",
   instagram: "",
   address: {

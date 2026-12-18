@@ -8,6 +8,7 @@ import {
   openState,
   stateMessage,
   formatRange,
+  formatRating,
   buildHoursTable,
   addressQuery
 } from "./app.js";
@@ -70,6 +71,10 @@ test("formatRange: closed day and day with hours", () => {
   assert.equal(formatRange(["09:00", "18:00"]), "09:00 às 18:00");
 });
 
+test("formatRating: uses Portuguese decimal separator and review count", () => {
+  assert.equal(formatRating(4.8, 21), "4,8 · 21 avaliações no Google");
+});
+
 test("buildHoursTable: seven days sorted Monday to Sunday with confirmed hours", () => {
   const html = buildHoursTable(STORE.hours);
   assert.equal((html.match(/<tr>/g) || []).length, 7);
@@ -117,6 +122,9 @@ test("addressQuery: builds Maps query from central address", () => {
 test("data: a week always has seven hour entries", () => {
   assert.equal(Object.keys(STORE.hours).length, 7);
   assert.equal(WEEKDAYS.length, 7);
+  assert.equal(STORE.category, "Moda e calçados");
+  assert.equal(STORE.rating, 4.8);
+  assert.equal(STORE.reviewCount, 21);
   assert.deepEqual(STORE.hours, {
     0: ["09:00", "13:00"],
     1: ["09:00", "22:00"],
