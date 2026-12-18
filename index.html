@@ -13,10 +13,9 @@
     --line: #eadfe1;
     --bg: #fbf8f7;
     --card: #ffffff;
-    --brand: #922f43;
-    --brand-dark: #651f30;
-    --blush: #f2dfe2;
-    --gold: #c89a57;
+    --brand: #008b8d;
+    --brand-dark: #006d70;
+    --accent: #f4a51c;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -33,8 +32,7 @@
     align-items: center;
     gap: 12px;
   }
-  header img { width: 46px; height: 46px; border-radius: 13px; }
-  .brand { letter-spacing: .02em; }
+  header img { width: 184px; height: 66px; object-fit: contain; }
   nav { margin-left: auto; display: flex; gap: 30px; }
   nav a {
     color: var(--muted);
@@ -62,7 +60,7 @@
     letter-spacing: .16em;
     text-transform: uppercase;
   }
-  .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+  .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--accent); }
   .hero h1 {
     max-width: 700px;
     margin: 0;
@@ -90,7 +88,7 @@
     font-weight: 750;
     font-size: .92rem;
   }
-  .btn.primary { background: var(--brand); color: #fff; box-shadow: 0 12px 28px rgba(146, 47, 67, .18); }
+  .btn.primary { background: var(--brand); color: #fff; box-shadow: 0 12px 28px rgba(0, 139, 141, .18); }
   .btn.primary:hover { background: var(--brand-dark); }
   .btn.ghost { border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--ink); }
   .btn[hidden] { display: none !important; }
@@ -199,7 +197,7 @@
   }
   @media (max-width: 480px) {
     nav a:nth-child(2) { display: none; }
-    .brand { font-size: .95rem; }
+    header img { width: 150px; height: 58px; }
     .hero-copy { font-size: 1rem; }
     .btns { display: grid; }
     .btn { width: 100%; }
@@ -213,8 +211,7 @@
 <body>
 <div class="wrap">
   <header>
-    <img src="assets/icon.svg" alt="Logo Impacto Modas">
-    <b class="brand">Impacto Modas</b>
+    <img src="assets/logo.svg" alt="Impacto Moda-Calçados">
     <nav>
       <a href="#sobre">Sobre</a>
       <a href="#horarios">Horários</a>
