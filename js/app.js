@@ -77,7 +77,7 @@ function start() {
 
   document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
   document.getElementById("storeCategory").textContent = STORE.category.toLocaleUpperCase("pt-BR");
-  const embedUrl = mapsEmbedUrl(STORE.mapsQuery);
+  const embedUrl = mapsEmbedUrl(addressQuery(STORE.address));
   if (embedUrl) {
     document.getElementById("mapsEmbed").src = embedUrl;
   } else {

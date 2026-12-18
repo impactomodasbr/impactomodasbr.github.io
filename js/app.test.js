@@ -76,8 +76,8 @@ test("mapsEmbedUrl: builds the embed url with an encoded, whole query", () => {
     mapsEmbedUrl("Impacto Modas, Rua Benedito Valadares, 324, Pará de Minas - MG"),
     "https://maps.google.com/maps?q=Impacto%20Modas%2C%20Rua%20Benedito%20Valadares%2C%20324%2C%20Par%C3%A1%20de%20Minas%20-%20MG&output=embed"
   );
-  assert.match(mapsEmbedUrl(STORE.mapsQuery), /maps\.google\.com\/maps\?q=/);
-  assert.match(mapsEmbedUrl(STORE.mapsQuery), /output=embed$/);
+  assert.match(mapsEmbedUrl(addressQuery(STORE.address)), /maps\.google\.com\/maps\?q=/);
+  assert.match(mapsEmbedUrl(addressQuery(STORE.address)), /output=embed$/);
 });
 
 test("mapsEmbedUrl: empty, blank or missing query yields no url", () => {
@@ -137,7 +137,7 @@ test("data: a week always has seven hour entries", () => {
   assert.equal(Object.keys(STORE.hours).length, 7);
   assert.equal(WEEKDAYS.length, 7);
   assert.equal(STORE.category, "Moda e calçados");
-  assert.equal(STORE.mapsQuery, "Impacto Modas, Rua Benedito Valadares, 324, Pará de Minas - MG");
+  assert.equal(STORE.mapsQuery, undefined);
   assert.equal(STORE.rating, undefined);
   assert.equal(STORE.reviewCount, undefined);
   assert.deepEqual(STORE.hours, {
