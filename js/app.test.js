@@ -30,6 +30,84 @@ test("page uses the accessible Impacto Moda-Calçados SVG logo", () => {
   assert.match(logo, /fill="#f4a51c"/);
 });
 
+test("brand buttons share one design and readable white text", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const rule = (selector) => {
+    const start = css.indexOf(selector);
+    assert.notEqual(start, -1, `missing CSS rule for ${selector}`);
+    const open = css.indexOf("{", start);
+    return css.slice(open + 1, css.indexOf("}", open));
+  };
+
+  const base = rule(".btn {");
+  for (const decl of [
+    "min-height: 48px",
+    "display: inline-flex",
+    "align-items: center",
+    "justify-content: center",
+    "gap: 8px",
+    "padding: 0 20px",
+    "border: 1px solid transparent",
+    "border-radius: 10px",
+    "box-shadow: 0 1px 2px rgba(0, 0, 0, .16)",
+    "color: #fff",
+    "font-weight: 600",
+    "font-size: .92rem"
+  ]) {
+    assert.ok(base.includes(decl), `.btn should set ${decl}`);
+  }
+  assert.match(rule(".btn svg {"), /width: 18px; height: 18px;/);
+
+  const brandColors = [];
+  for (const brand of ["maps", "whatsapp", "instagram"]) {
+    const body = rule(`.btn.${brand} {`);
+    const declarations = body.split(";").map((d) => d.trim()).filter(Boolean);
+    assert.ok(declarations.every((d) => d.startsWith("background:")), `.btn.${brand} should only set background`);
+    brandColors.push(...(body.match(/#[0-9a-f]{6}/gi) || []));
+  }
+  assert.deepEqual(brandColors.sort(), [
+    "#075e54",
+    "#188038",
+    "#1967d2",
+    "#405de6",
+    "#833ab4",
+    "#947000",
+    "#c13584",
+    "#c5221f",
+    "#d62976"
+  ]);
+
+  const hover = rule(".btn.maps:hover, .btn.whatsapp:hover, .btn.instagram:hover {");
+  assert.match(hover, /filter: brightness\(\.93\)/);
+  assert.match(hover, /box-shadow:/);
+  assert.match(
+    rule(".btn.maps:active, .btn.whatsapp:active, .btn.instagram:active {"),
+    /filter: brightness\(\.86\)/
+  );
+
+  const lin = (c) => {
+    c /= 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  };
+  for (const color of brandColors) {
+    const ratio = (lum("#ffffff") + 0.05) / (lum(color) + 0.05);
+    assert.ok(ratio >= 4.5, `white text on ${color} is ${ratio.toFixed(2)}:1`);
+  }
+
+  for (const id of ["routeBtn", "whatsBtn", "galleryInstagram"]) {
+    const anchor = html.match(new RegExp(`<a[^>]*id="${id}"[^>]*>[\\s\\S]*?</a>`));
+    assert.ok(anchor, `missing anchor #${id}`);
+    const fills = [...anchor[0].matchAll(/fill="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(fills.length > 0, `#${id} needs an icon`);
+    assert.ok(fills.every((fill) => fill === "currentColor"), `#${id} icon should inherit text color`);
+  }
+});
+
 // 2026-12-17 is a Thursday (day 4); d offsets days from it.
 const day = (d, h, m) => new Date(2026, 11, 17 + d, h, m);
 
