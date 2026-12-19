@@ -36,13 +36,8 @@
   nav { margin-left: auto; display: flex; gap: 24px; }
   nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
   nav a:hover { color: var(--brand-dark); }
-  .hero {
-    display: grid;
-    grid-template-columns: 1.06fr .94fr;
-    align-items: center;
-    gap: 48px;
-    padding: 40px 0 72px;
-  }
+  .hero { padding: 56px 0 72px; }
+  .hero > div { max-width: 720px; }
   .eyebrow { margin: 0 0 16px; color: var(--brand-dark); font-size: .9rem; font-weight: 600; }
   .hero h1 {
     margin: 0;
@@ -75,13 +70,6 @@
   .btn.instagram { background: linear-gradient(45deg, #405de6, #833ab4, #c13584, #d62976); color: #fff; }
   .btn.instagram:hover { filter: brightness(.94); }
   .btn[hidden] { display: none !important; }
-  .hero-photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 140px 140px 12px 12px;
-  }
   section { padding: 80px 0; border-top: 1px solid var(--line); }
   .section-head { margin-bottom: 24px; }
   h2 {
@@ -147,9 +135,8 @@
     .wrap { width: min(100% - 32px, 1120px); }
     header { min-height: 72px; }
     nav { gap: 16px; }
-    .hero { grid-template-columns: 1fr; gap: 32px; padding: 32px 0 56px; }
+    .hero { padding: 32px 0 56px; }
     .hero h1 { font-size: clamp(2.5rem, 11vw, 4rem); }
-    .hero-photo { border-radius: 112px 112px 12px 12px; }
     section { padding: 56px 0; }
     .highlights { grid-template-columns: 1fr; gap: 24px; }
     .grid { grid-template-columns: 1fr; }
@@ -162,7 +149,6 @@
     nav a { font-size: .85rem; }
     .btns { display: grid; }
     .btn { width: 100%; }
-    .hero-photo { border-radius: 88px 88px 12px 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -198,7 +184,6 @@
           </a>
         </div>
       </div>
-      <img class="hero-photo" src="assets/galeria/fachada.jpg" alt="Fachada da Impacto Modas no centro de Pará de Minas" width="676" height="493">
     </div>
 
     <section id="sobre">
