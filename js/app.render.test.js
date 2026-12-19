@@ -67,7 +67,7 @@ test("browser render: page loads and JS populates DOM", async (t) => {
   try {
     let out;
     try {
-      out = execFileSync(browser, ["--headless", "--no-sandbox", "--disable-gpu", "--dump-dom", URL], { timeout: 15000, encoding: "utf8" });
+      out = execFileSync(browser, ["--headless", "--no-sandbox", "--disable-gpu", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", "--dump-dom", URL], { timeout: 15000, encoding: "utf8" });
     } catch (err) {
       if (process.env.CI) throw err;
       t.skip("chromium dump-dom blocked in this environment (" + (err.code || err.message) + ")");
