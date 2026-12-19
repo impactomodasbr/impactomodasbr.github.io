@@ -29,11 +29,3 @@ python3 -m http.server 8000
 ```
 node --test js/app.test.js
 ```
-
-## Dados pendentes de confirmação
-
-O dono da loja precisa confirmar; enquanto isso o site não mente:
-
-- **Telefone/WhatsApp** — campo `phone` em `js/data.js` está vazio, então o botão do WhatsApp fica oculto.
-- **Horários** — seg a sex `09:00–18:00` é estimativa; sábado e domingo estão `null` e aparecem como "Não informado".
-- **Instagram** — campo `instagram` ainda não usado na interface.

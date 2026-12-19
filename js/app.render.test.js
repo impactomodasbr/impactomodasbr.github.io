@@ -63,7 +63,10 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.match(out, /id="storeCategory">MODA E CALÇADOS/);
     assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Impacto/);
     assert.notMatch(out, /storeRating/);
-    assert.notMatch(out, /https:\/\/wa\.me\//);
+    assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799941383\?text=/);
+    assert.doesNotMatch(out, /id="whatsBtn"[^>]*hidden/);
+    assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799941383/);
+    assert.match(out, /Instagram: <a href="https:\/\/www\.instagram\.com\/impactomodasparademinas">@impactomodasparademinas<\/a>/);
   } finally {
     server.close();
   }

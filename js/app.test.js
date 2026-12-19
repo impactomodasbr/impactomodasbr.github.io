@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import {
   mapsUrl,
   whatsappLink,
+  instagramUrl,
   openState,
   stateMessage,
   formatRange,
@@ -116,6 +117,41 @@ test("whatsappLink: valid, empty and junk become null", () => {
   assert.equal(whatsappLink("", "Oi"), null);
   assert.equal(whatsappLink("abc", "Oi"), null);
   assert.equal(whatsappLink(undefined, "Oi"), null);
+});
+
+test("instagramUrl: handle with or without @ becomes a profile url", () => {
+  assert.equal(
+    instagramUrl("@impactomodasparademinas"),
+    "https://www.instagram.com/impactomodasparademinas"
+  );
+  assert.equal(
+    instagramUrl("impactomodasparademinas"),
+    "https://www.instagram.com/impactomodasparademinas"
+  );
+  assert.equal(
+    instagramUrl("  @impactomodasparademinas  "),
+    "https://www.instagram.com/impactomodasparademinas"
+  );
+});
+
+test("instagramUrl: empty, blank or junk becomes null", () => {
+  assert.equal(instagramUrl(""), null);
+  assert.equal(instagramUrl("   "), null);
+  assert.equal(instagramUrl(undefined), null);
+  assert.equal(instagramUrl(null), null);
+  assert.equal(instagramUrl("@impacto/moda"), null);
+  assert.equal(instagramUrl("https://instagram.com/impacto"), null);
+});
+
+test("store contact data produces a WhatsApp link and an Instagram url", () => {
+  assert.equal(
+    whatsappLink(STORE.phone, "Oi"),
+    "https://wa.me/553799941383?text=Oi"
+  );
+  assert.equal(
+    instagramUrl(STORE.instagram),
+    "https://www.instagram.com/impactomodasparademinas"
+  );
 });
 
 test("mapsUrl: query is encoded", () => {
