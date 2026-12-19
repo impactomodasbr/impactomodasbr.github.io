@@ -12,7 +12,6 @@ export function whatsappLink(phone, text) {
   return "https://wa.me/" + full + "?text=" + encodeURIComponent(text);
 }
 
-// "@user" (or "user") -> profile url; empty or junk -> null, same contract as whatsappLink.
 export function instagramUrl(instagram) {
   const user = String(instagram || "").trim().replace(/^@/, "");
   return /^[\w.]+$/.test(user) ? "https://www.instagram.com/" + user : null;
