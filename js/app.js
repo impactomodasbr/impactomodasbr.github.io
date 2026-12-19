@@ -12,6 +12,12 @@ export function whatsappLink(phone, text) {
   return "https://wa.me/" + full + "?text=" + encodeURIComponent(text);
 }
 
+// "@user" (or "user") -> profile url; empty or junk -> null, same contract as whatsappLink.
+export function instagramUrl(instagram) {
+  const user = String(instagram || "").trim().replace(/^@/, "");
+  return /^[\w.]+$/.test(user) ? "https://www.instagram.com/" + user : null;
+}
+
 function toMinutes(hhmm) {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;
@@ -97,11 +103,19 @@ function start() {
   updateStatus();
 
   const wa = whatsappLink(phone, `Olá! Vim pelo site da ${STORE.name} e quero saber mais.`);
+  const ig = instagramUrl(STORE.instagram);
+  const contactLines = [];
   if (wa) {
     const btn = document.getElementById("whatsBtn");
     btn.href = wa;
     btn.hidden = false;
-    document.getElementById("contactInfo").textContent = "WhatsApp: " + phone;
+    contactLines.push(`WhatsApp: <a href="${wa}">${phone}</a>`);
+  }
+  if (ig) {
+    contactLines.push(`Instagram: <a href="${ig}">${STORE.instagram}</a>`);
+  }
+  if (contactLines.length) {
+    document.getElementById("contactInfo").innerHTML = contactLines.join("<br>");
   }
 
   document.getElementById("highlights").innerHTML = [
