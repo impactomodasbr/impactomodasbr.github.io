@@ -2,9 +2,12 @@
 // Skips when chromium cannot start or dump-dom is blocked (sandbox without network).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
 import { readFileSync } from "node:fs";
 import http from "node:http";
+
+const run = promisify(execFile);
 
 const BROWSERS = [
   process.env.CHROMIUM,
@@ -67,7 +70,7 @@ test("browser render: page loads and JS populates DOM", async (t) => {
   try {
     let out;
     try {
-      out = execFileSync(browser, ["--headless", "--no-sandbox", "--disable-gpu", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", "--dump-dom", URL], { timeout: 15000, encoding: "utf8" });
+      ({ stdout: out } = await run(browser, ["--headless", "--no-sandbox", "--disable-gpu", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", "--dump-dom", URL], { timeout: 15000 }));
     } catch (err) {
       if (process.env.CI) throw err;
       t.skip("chromium dump-dom blocked in this environment (" + (err.code || err.message) + ")");
@@ -85,8 +88,8 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.match(out, /Segunda<\/th><td>09:00 às 22:00/);
     assert.match(out, /Domingo<\/th><td>09:00 às 13:00/);
     assert.match(out, /id="storeCategory">MODA E CALÇADOS/);
-    assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Impacto/);
-    assert.notMatch(out, /storeRating/);
+    assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Rua%20Benedito%20Valadares/);
+    assert.doesNotMatch(out, /storeRating/);
     assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799941383\?text=/);
     assert.doesNotMatch(out, /id="whatsBtn"[^>]*hidden/);
     assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799941383/);
