@@ -9,11 +9,16 @@ Site estático de apresentação da loja. Sem build, sem dependências.
 | Arquivo | Papel |
 |---|---|
 | `index.html` | marcação, estilos e textos visíveis (em português) |
-| `js/data.js` | dados da loja — **é o único arquivo a editar** quando mudar endereço, telefone ou horário |
+| `js/data.js` | dados da loja — **é o único arquivo a editar** quando mudar endereço, telefone, horário ou fotos da galeria |
 | `js/app.js` | funções puras (link do Maps, link do WhatsApp, estado aberto/fechado, tabela) + render |
 | `js/app.test.js` | testes das funções puras (`node --test js/app.test.js`) |
 
 Convenção: **interface em português, código em inglês** (`whatsappLink`, `openState`, `buildHoursTable`).
+
+## Galeria
+
+As fotos ficam em `assets/galeria/` e são listadas em `GALLERY` (`js/data.js`),
+cada uma com `src` e `alt` em português. Sem fotos na lista, a grelha fica vazia.
 
 ## Como ver
 

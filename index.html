@@ -164,6 +164,17 @@
   }
   .section-kicker { color: var(--brand-dark); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+  .gallery { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+  .gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .gallery-more { margin: 20px 0 0; color: var(--muted); font-size: .85rem; }
   .card {
     min-height: 190px;
     background: var(--card);
@@ -209,6 +220,7 @@
     .monogram { inset: 44px 36px 34px; }
     section { padding: 58px 0; }
     .grid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
     .hours-layout { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
@@ -257,6 +269,15 @@
         <span class="section-kicker">Sobre a loja</span>
       </div>
       <div class="grid" id="highlights"></div>
+    </section>
+
+    <section id="galeria">
+      <div class="section-head">
+        <h2>Um pouco da loja</h2>
+        <span class="section-kicker">Galeria</span>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+      <p class="gallery-more" id="galleryMore" hidden>Veja mais fotos no <a id="galleryInstagram">Instagram</a>.</p>
     </section>
 
     <section id="horarios">

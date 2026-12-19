@@ -94,6 +94,9 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.doesNotMatch(out, /id="whatsBtn"[^>]*hidden/);
     assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799941383/);
     assert.match(out, /Instagram: <a href="https:\/\/www\.instagram\.com\/impactomodasparademinas">@impactomodasparademinas<\/a>/);
+    assert.match(out, /id="galleryGrid"[^>]*><img src="assets\/galeria\/fachada\.jpg"/);
+    assert.equal((out.match(/<img src="assets\/galeria\/[\w-]+\.jpg"/g) || []).length, 6);
+    assert.match(out, /id="galleryMore"[^>]*>Veja mais fotos no <a id="galleryInstagram" href="https:\/\/www\.instagram\.com\/impactomodasparademinas">Instagram<\/a>/);
   } finally {
     server.close();
   }

@@ -1,4 +1,4 @@
-import { STORE, WEEKDAYS } from "./data.js";
+import { STORE, WEEKDAYS, GALLERY } from "./data.js";
 
 export function mapsUrl(query) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
@@ -62,6 +62,12 @@ export function buildHoursTable(hours) {
   ).join("");
 }
 
+export function galleryHtml(items) {
+  return items
+    .map(({ src, alt }) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`)
+    .join("");
+}
+
 function updateStatus() {
   const now = saoPauloNow();
   const range = STORE.hours[now.getDay()];
@@ -115,6 +121,12 @@ function start() {
   }
   if (contactLines.length) {
     document.getElementById("contactInfo").innerHTML = contactLines.join("<br>");
+  }
+
+  document.getElementById("galleryGrid").innerHTML = galleryHtml(GALLERY);
+  if (ig) {
+    document.getElementById("galleryInstagram").href = ig;
+    document.getElementById("galleryMore").hidden = false;
   }
 
   document.getElementById("highlights").innerHTML = [
