@@ -78,6 +78,10 @@
   .btn svg { width: 18px; height: 18px; flex: none; }
   .btn.maps { border: 1px solid #dadce0; background: #fff; color: #3c4043; }
   .btn.maps:hover { background: #f8f9fa; }
+  @media (prefers-color-scheme: dark) {
+    .btn.maps { border-color: var(--line); background: var(--card); color: var(--ink); }
+    .btn.maps:hover { background: #2c2326; }
+  }
   .btn.whatsapp { background: #25d366; color: #06483c; }
   .btn.whatsapp:hover { background: #2ad86c; }
   .btn.instagram { background: linear-gradient(45deg, #405de6, #833ab4, #c13584, #d62976); color: #fff; }
