@@ -8,12 +8,25 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
   :root {
+    color-scheme: light;
     --ink: #24191b;
     --muted: #6b5f60;
     --line: #e7dcdd;
     --bg: #fbf8f7;
     --card: #ffffff;
     --brand-dark: #006d70;
+    --accent: #006d70;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --ink: #f5eded;
+      --muted: #bfaeb0;
+      --line: #3b2f31;
+      --bg: #161113;
+      --card: #221a1c;
+      --accent: #4fd1d4;
+    }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -24,8 +37,8 @@
     font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-  a { color: var(--brand-dark); }
-  a:focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 3px; border-radius: 4px; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   header {
     min-height: 80px;
     display: flex;
@@ -35,10 +48,10 @@
   header img { width: 176px; height: 64px; object-fit: contain; flex: none; }
   nav { margin-left: auto; display: flex; gap: 24px; }
   nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
-  nav a:hover { color: var(--brand-dark); }
+  nav a:hover { color: var(--accent); }
   .hero { padding: 56px 0 72px; }
   .hero > div { max-width: 720px; }
-  .eyebrow { margin: 0 0 16px; color: var(--brand-dark); font-size: .9rem; font-weight: 600; }
+  .eyebrow { margin: 0 0 16px; color: var(--accent); font-size: .9rem; font-weight: 600; }
   .hero h1 {
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
@@ -63,8 +76,12 @@
     transition: background-color .15s, border-color .15s, filter .15s;
   }
   .btn svg { width: 18px; height: 18px; flex: none; }
-  .btn.maps { border: 1px solid #dadce0; background: #fff; color: #3c4043; }
-  .btn.maps:hover { background: #f8f9fa; }
+  .btn.maps {
+    border: 1px solid transparent;
+    background: linear-gradient(90deg, #1967d2, #c5221f, #947000, #188038);
+    color: #fff;
+  }
+  .btn.maps:hover { filter: brightness(.93); }
   .btn.whatsapp { background: #25d366; color: #06483c; }
   .btn.whatsapp:hover { background: #2ad86c; }
   .btn.instagram { background: linear-gradient(45deg, #405de6, #833ab4, #c13584, #d62976); color: #fff; }
@@ -175,7 +192,7 @@
         <p class="hero-copy">Peças escolhidas para acompanhar você em todos os momentos: do dia a dia às ocasiões especiais.</p>
         <div class="btns">
           <a class="btn maps" id="routeBtn">
-            <svg viewBox="0 0 92.3 132.3" aria-hidden="true" focusable="false"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg>
+            <svg viewBox="0 0 92.3 132.3" aria-hidden="true" focusable="false"><path fill="currentColor" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="currentColor" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="currentColor" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="currentColor" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="currentColor" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg>
             Ver rota no Maps
           </a>
           <a class="btn whatsapp" id="whatsBtn" hidden>
