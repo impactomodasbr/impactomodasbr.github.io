@@ -29,9 +29,3 @@ python3 -m http.server 8000
 ```
 node --test js/app.test.js
 ```
-
-## Dados pendentes de confirmação
-
-O dono da loja precisa confirmar; enquanto isso o site não mente:
-
-- **Horários** — seg a sex `09:00–18:00` é estimativa; sábado e domingo estão `null` e aparecem como "Não informado".
