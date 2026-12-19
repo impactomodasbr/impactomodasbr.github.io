@@ -45,9 +45,15 @@ export function formatRange(range) {
   return range && range.length === 2 ? `${range[0]} às ${range[1]}` : "Não informado";
 }
 
+export function mapsEmbedUrl(query) {
+  const trimmed = String(query || "").trim();
+  if (!trimmed) return "";
+  return "https://maps.google.com/maps?q=" + encodeURIComponent(trimmed) + "&output=embed";
+}
+
 export function buildHoursTable(hours) {
   return WEEKDAYS.map((day, i) =>
-    `<tr><th>${day}</th><td>${formatRange(hours[i])}</td></tr>`
+    `<tr><th>${day}</th><td>${formatRange(hours[(i + 1) % 7])}</td></tr>`
   ).join("");
 }
 
@@ -70,9 +76,17 @@ function start() {
   const { phone } = STORE;
 
   document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
+  document.getElementById("storeCategory").textContent = STORE.category.toLocaleUpperCase("pt-BR");
+  const embedUrl = mapsEmbedUrl(addressQuery(STORE.address));
+  if (embedUrl) {
+    document.getElementById("mapsEmbed").src = embedUrl;
+  } else {
+    document.getElementById("mapsEmbed").remove();
+    document.getElementById("mapsNote").remove();
+  }
   document.getElementById("hoursTable").innerHTML = buildHoursTable(STORE.hours);
   document.getElementById("hoursNotice").textContent =
-    "Horário não confirmado pelo dono — pode não refletir o atendimento real.";
+    "Horários de funcionamento da loja.";
 
   const { street, district, city, state, zip } = STORE.address;
   document.getElementById("addressCard").textContent =
@@ -91,7 +105,7 @@ function start() {
   }
 
   document.getElementById("highlights").innerHTML = [
-    ["Moda", "Peças para o dia a dia, trabalho e ocasiões especiais."],
+    [STORE.category, "Peças para o dia a dia, trabalho e ocasiões especiais."],
     ["No centro da cidade", "Fácil de encontrar, na Rua Benedito Valadares, 324."],
     ["Atendimento próximo", "Conte com ajuda para escolher o que combina com você."]
   ].map(([title, desc]) => `<div class="card"><h3>${title}</h3><p>${desc}</p></div>`).join("");
