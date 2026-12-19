@@ -2,9 +2,9 @@ name: tests
 
 on:
   push:
-    branches: [master, feature/sitio-basico]
+    branches: [main, feature/sitio-basico]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   test:
