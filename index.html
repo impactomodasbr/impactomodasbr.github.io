@@ -8,12 +8,25 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
   :root {
+    color-scheme: light;
     --ink: #24191b;
     --muted: #6b5f60;
     --line: #e7dcdd;
     --bg: #fbf8f7;
     --card: #ffffff;
     --brand-dark: #006d70;
+    --accent: #006d70;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --ink: #f5eded;
+      --muted: #bfaeb0;
+      --line: #3b2f31;
+      --bg: #161113;
+      --card: #221a1c;
+      --accent: #4fd1d4;
+    }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -24,8 +37,8 @@
     font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-  a { color: var(--brand-dark); }
-  a:focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 3px; border-radius: 4px; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   header {
     min-height: 80px;
     display: flex;
@@ -35,10 +48,10 @@
   header img { width: 176px; height: 64px; object-fit: contain; flex: none; }
   nav { margin-left: auto; display: flex; gap: 24px; }
   nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
-  nav a:hover { color: var(--brand-dark); }
+  nav a:hover { color: var(--accent); }
   .hero { padding: 56px 0 72px; }
   .hero > div { max-width: 720px; }
-  .eyebrow { margin: 0 0 16px; color: var(--brand-dark); font-size: .9rem; font-weight: 600; }
+  .eyebrow { margin: 0 0 16px; color: var(--accent); font-size: .9rem; font-weight: 600; }
   .hero h1 {
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
