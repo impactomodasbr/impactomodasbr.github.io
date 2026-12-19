@@ -1,7 +1,7 @@
 // Tests: node --test js/app.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import {
   mapsUrl,
   whatsappLink,
@@ -11,9 +11,10 @@ import {
   formatRange,
   mapsEmbedUrl,
   buildHoursTable,
-  addressQuery
+  addressQuery,
+  galleryHtml
 } from "./app.js";
-import { STORE, WEEKDAYS } from "./data.js";
+import { STORE, WEEKDAYS, GALLERY } from "./data.js";
 
 test("page uses the accessible Impacto Moda-Calçados SVG logo", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -185,4 +186,20 @@ test("data: a week always has seven hour entries", () => {
     5: ["09:00", "18:30"],
     6: ["09:00", "16:00"]
   });
+});
+
+test("galleryHtml: one lazy image per photo, empty list renders nothing", () => {
+  assert.equal(galleryHtml([]), "");
+  const html = galleryHtml(GALLERY);
+  assert.equal((html.match(/<img /g) || []).length, GALLERY.length);
+  assert.match(html, /<img src="assets\/galeria\/fachada\.jpg" alt="Fachada da Impacto Modas[^"]*" loading="lazy"/);
+});
+
+test("gallery data: every photo exists and has alt text", () => {
+  assert.ok(GALLERY.length > 0);
+  for (const { src, alt } of GALLERY) {
+    assert.ok(alt.trim().length > 0, `${src} needs alt text`);
+    assert.match(src, /^assets\/galeria\/[\w-]+\.jpg$/);
+    assert.ok(statSync(new URL(`../${src}`, import.meta.url)).size > 0, `${src} is missing`);
+  }
 });

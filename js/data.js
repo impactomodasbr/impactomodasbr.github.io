@@ -21,4 +21,13 @@ export const STORE = {
   }
 };
 
+export const GALLERY = [
+  { src: "assets/galeria/fachada.jpg", alt: "Fachada da Impacto Modas no centro de Pará de Minas" },
+  { src: "assets/galeria/vitrine-calcados.jpg", alt: "Vitrine de calçados com tênis, sapatos e sandálias" },
+  { src: "assets/galeria/calcados-e-bolsas.jpg", alt: "Prateleira de tênis e bolsas ao lado das araras de roupas" },
+  { src: "assets/galeria/vitrine-e-poltronas.jpg", alt: "Vitrine de calçados e poltronas para provar com calma" },
+  { src: "assets/galeria/araras-e-pecas.jpg", alt: "Araras de roupas e prateleiras de acessórios na loja" },
+  { src: "assets/galeria/natal-e-manequins.jpg", alt: "Decoração de Natal com manequins e árvore iluminada" }
+];
+
 export const WEEKDAYS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
