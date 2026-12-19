@@ -76,12 +76,12 @@
     transition: background-color .15s, border-color .15s, filter .15s;
   }
   .btn svg { width: 18px; height: 18px; flex: none; }
-  .btn.maps { border: 1px solid #dadce0; background: #fff; color: #3c4043; }
-  .btn.maps:hover { background: #f8f9fa; }
-  @media (prefers-color-scheme: dark) {
-    .btn.maps { border-color: var(--line); background: var(--card); color: var(--ink); }
-    .btn.maps:hover { background: #2c2326; }
+  .btn.maps {
+    border: 1px solid transparent;
+    background: linear-gradient(90deg, #1967d2, #c5221f, #947000, #188038);
+    color: #fff;
   }
+  .btn.maps:hover { filter: brightness(.93); }
   .btn.whatsapp { background: #25d366; color: #06483c; }
   .btn.whatsapp:hover { background: #2ad86c; }
   .btn.instagram { background: linear-gradient(45deg, #405de6, #833ab4, #c13584, #d62976); color: #fff; }
