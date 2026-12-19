@@ -125,8 +125,9 @@ function start() {
 
   document.getElementById("galleryGrid").innerHTML = galleryHtml(GALLERY);
   if (ig) {
-    document.getElementById("galleryInstagram").href = ig;
-    document.getElementById("galleryMore").hidden = false;
+    const galleryBtn = document.getElementById("galleryInstagram");
+    galleryBtn.href = ig;
+    galleryBtn.hidden = false;
   }
 
   document.getElementById("highlights").innerHTML = [
