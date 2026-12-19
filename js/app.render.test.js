@@ -6,7 +6,28 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import http from "node:http";
 
-const CHROMIUM = "/usr/bin/chromium";
+const BROWSERS = [
+  process.env.CHROMIUM,
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+  "/usr/bin/google-chrome",
+  "chromium",
+  "chromium-browser",
+  "google-chrome"
+].filter(Boolean);
+
+function findBrowser() {
+  for (const bin of BROWSERS) {
+    try {
+      execFileSync(bin, ["--version"], { timeout: 8000, stdio: "pipe" });
+      return bin;
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
 const PORT = 8765;
 const URL = `http://localhost:${PORT}/index.html`;
 
@@ -18,10 +39,12 @@ function contentType(path) {
 }
 
 test("browser render: page loads and JS populates DOM", async (t) => {
-  try {
-    execFileSync(CHROMIUM, ["--version"], { timeout: 8000, stdio: "pipe" });
-  } catch {
-    t.skip("chromium headless does not start in this environment");
+  const browser = findBrowser();
+  if (!browser) {
+    if (process.env.CI) {
+      assert.fail("no headless chromium/chrome found; the render check must not be skipped in CI");
+    }
+    t.skip("no headless chromium/chrome available in this environment");
     return;
   }
 
@@ -44,8 +67,9 @@ test("browser render: page loads and JS populates DOM", async (t) => {
   try {
     let out;
     try {
-      out = execFileSync(CHROMIUM, ["--headless", "--no-sandbox", "--disable-gpu", "--dump-dom", URL], { timeout: 15000, encoding: "utf8" });
+      out = execFileSync(browser, ["--headless", "--no-sandbox", "--disable-gpu", "--dump-dom", URL], { timeout: 15000, encoding: "utf8" });
     } catch (err) {
+      if (process.env.CI) throw err;
       t.skip("chromium dump-dom blocked in this environment (" + (err.code || err.message) + ")");
       return;
     }

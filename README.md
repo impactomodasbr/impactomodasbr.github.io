@@ -28,4 +28,10 @@ python3 -m http.server 8000
 
 ```
 node --test js/app.test.js
+node --test js/app.render.test.js
 ```
+
+`js/app.test.js` prueba las funciones puras. `js/app.render.test.js` levanta un
+servidor local y abre la página en Chromium/Chrome headless para comprobar que
+el render rellena el DOM; se salta si no hay navegador (se puede forzar con
+`CHROMIUM=/ruta/al/binario`) y falla en CI si no encuentra ninguno.
