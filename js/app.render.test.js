@@ -8,12 +8,12 @@ import http from "node:http";
 
 const BROWSERS = [
   process.env.CHROMIUM,
-  "/usr/bin/chromium",
-  "/usr/bin/chromium-browser",
+  "google-chrome",
   "/usr/bin/google-chrome",
-  "chromium",
   "chromium-browser",
-  "google-chrome"
+  "/usr/bin/chromium-browser",
+  "chromium",
+  "/usr/bin/chromium"
 ].filter(Boolean);
 
 function findBrowser() {
