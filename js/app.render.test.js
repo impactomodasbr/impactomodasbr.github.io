@@ -87,7 +87,6 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.ok(out.indexOf("Segunda</th>") < out.indexOf("Domingo</th>"));
     assert.match(out, /Segunda<\/th><td>09:00 às 22:00/);
     assert.match(out, /Domingo<\/th><td>09:00 às 13:00/);
-    assert.match(out, /id="storeCategory">MODA E CALÇADOS/);
     assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Rua%20Benedito%20Valadares/);
     assert.doesNotMatch(out, /storeRating/);
     assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799941383\?text=/);

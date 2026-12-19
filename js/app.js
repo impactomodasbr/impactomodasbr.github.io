@@ -87,17 +87,13 @@ function start() {
   const { phone } = STORE;
 
   document.getElementById("routeBtn").href = mapsUrl(addressQuery(STORE.address));
-  document.getElementById("storeCategory").textContent = STORE.category.toLocaleUpperCase("pt-BR");
   const embedUrl = mapsEmbedUrl(addressQuery(STORE.address));
   if (embedUrl) {
     document.getElementById("mapsEmbed").src = embedUrl;
   } else {
     document.getElementById("mapsEmbed").remove();
-    document.getElementById("mapsNote").remove();
   }
   document.getElementById("hoursTable").innerHTML = buildHoursTable(STORE.hours);
-  document.getElementById("hoursNotice").textContent =
-    "Horários de funcionamento da loja.";
 
   const { street, district, city, state, zip } = STORE.address;
   document.getElementById("addressCard").textContent =
@@ -134,7 +130,7 @@ function start() {
     [STORE.category, "Peças para o dia a dia, trabalho e ocasiões especiais."],
     ["No centro da cidade", "Fácil de encontrar, na Rua Benedito Valadares, 324."],
     ["Atendimento próximo", "Conte com ajuda para escolher o que combina com você."]
-  ].map(([title, desc]) => `<div class="card"><h3>${title}</h3><p>${desc}</p></div>`).join("");
+  ].map(([title, desc]) => `<div class="highlight"><h3>${title}</h3><p>${desc}</p></div>`).join("");
 
   // Refresh status every minute and when the tab becomes visible again.
   setInterval(updateStatus, 60 * 1000);
