@@ -1,0 +1,97 @@
+name: Atualizar dados da loja
+description: Muda telefone, Instagram, endereço ou horários do site sem mexer no código
+title: "[Dados] "
+labels: ["dados-da-loja"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha **só o que mudou** e envie o formulário. O robô grava os dados em `js/data.js` e o site é atualizado em cerca de um minuto.
+        Campos em branco continuam como estão.
+  - type: input
+    id: phone
+    attributes:
+      label: WhatsApp / telefone
+      description: "Com DDD. Exemplo: +55 37 99999-0000"
+      placeholder: "+55 37 9994-1383"
+  - type: input
+    id: instagram
+    attributes:
+      label: Instagram
+      description: Só o nome do perfil, com ou sem @. Não cole o link.
+      placeholder: "@impactomodasparademinas"
+  - type: input
+    id: street
+    attributes:
+      label: Rua
+      placeholder: "Rua Benedito Valadares, 324"
+  - type: input
+    id: district
+    attributes:
+      label: Bairro
+      placeholder: "Centro"
+  - type: input
+    id: city
+    attributes:
+      label: Cidade
+      placeholder: "Pará de Minas"
+  - type: input
+    id: state
+    attributes:
+      label: Estado (UF)
+      description: Sigla com 2 letras.
+      placeholder: "MG"
+  - type: input
+    id: zip
+    attributes:
+      label: CEP
+      placeholder: "35660-630"
+  - type: input
+    id: monday
+    attributes:
+      label: Segunda-feira
+      description: "Horário no formato 09:00-22:00. Deixe em branco para não mudar; escreva `fechado` para dia sem atendimento."
+      placeholder: "09:00-22:00"
+  - type: input
+    id: tuesday
+    attributes:
+      label: Terça-feira
+      description: "Horário no formato 09:00-22:00, ou `fechado`. Em branco não muda."
+      placeholder: "09:00-22:00"
+  - type: input
+    id: wednesday
+    attributes:
+      label: Quarta-feira
+      description: "Horário no formato 09:00-22:00, ou `fechado`. Em branco não muda."
+      placeholder: "09:00-22:00"
+  - type: input
+    id: thursday
+    attributes:
+      label: Quinta-feira
+      description: "Horário no formato 09:00-22:00, ou `fechado`. Em branco não muda."
+      placeholder: "09:00-22:00"
+  - type: input
+    id: friday
+    attributes:
+      label: Sexta-feira
+      description: "Horário no formato 09:00-22:00, ou `fechado`. Em branco não muda."
+      placeholder: "09:00-18:30"
+  - type: input
+    id: saturday
+    attributes:
+      label: Sábado
+      description: "Horário no formato 09:00-22:00, ou `fechado`. Em branco não muda."
+      placeholder: "09:00-18:30"
+  - type: input
+    id: sunday
+    attributes:
+      label: Domingo
+      description: "Horário no formato 09:00-22:00, ou `fechado`. Em branco não muda."
+      placeholder: "09:00-13:00"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmação
+      options:
+        - label: Aplicar estes dados no site agora
+          required: true

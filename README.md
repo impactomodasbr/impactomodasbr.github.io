@@ -20,6 +20,21 @@ Convenção: **interface em português, código em inglês** (`whatsappLink`, `o
 As fotos ficam em `assets/galeria/` e são listadas em `GALLERY` (`js/data.js`),
 cada uma com `src` e `alt` em português. Sem fotos na lista, a grelha fica vazia.
 
+## Atualizar os dados pelo GitHub
+
+Membros da organização podem mudar telefone, Instagram, endereço e horários
+sem clonar o repositório:
+
+1. Abra **Issues → New issue** e escolha **Atualizar dados da loja**.
+2. Preencha só o que mudou (o que ficar em branco continua igual) e envie.
+3. O robô confere os dados, roda os testes, grava `js/data.js`, comenta no issue
+   o que mudou e fecha o issue. O site no ar mostra os dados novos em seguida.
+
+Se algum campo estiver inválido, o robô explica no próprio issue e não altera
+nada; basta editar o issue para corrigir. Fotos da galeria ainda entram por
+pull request. O fluxo fica em `.github/ISSUE_TEMPLATE/dados-da-loja.yml`,
+`.github/workflows/dados-da-loja.yml` e `scripts/update-store-data.mjs`.
+
 ## Como ver
 
 Servir a pasta (o módulo ES no inicializa abrindo o arquivo diretamente):

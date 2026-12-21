@@ -1,0 +1,59 @@
+name: dados-da-loja
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dados-da-loja-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: >-
+      github.event.issue.state == 'open'
+      && startsWith(github.event.issue.title, '[Dados]')
+      && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20'
+      - id: apply
+        name: Aplicar os dados do formulário
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/update-store-data.mjs
+      - if: steps.apply.outputs.status == 'applied'
+        name: Testar, commitar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: |
+          set -euo pipefail
+          node --test js/app.test.js js/app.render.test.js scripts/update-store-data.test.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data.js
+          git commit -m "Atualizar dados da loja (#$ISSUE)"
+          git pull --rebase origin main
+          git push origin main
+          gh issue comment "$ISSUE" --body "$MESSAGE"
+          gh issue close "$ISSUE" --reason completed
+      - if: steps.apply.outputs.status != 'applied'
+        name: Responder no issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: gh issue comment "$ISSUE" --body "$MESSAGE"
