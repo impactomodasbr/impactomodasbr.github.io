@@ -3,15 +3,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import {
-  FORM_LABELS,
-  applyPatch,
-  buildPatch,
-  loadData,
-  normalizePatch,
-  renderDataFile,
-  validatePatch
-} from "./update-store-data.mjs";
+import { FORM_LABELS, buildPatch, loadData } from "./update-store-data.mjs";
+import { applyPatch, normalizePatch, renderDataFile, validatePatch } from "../js/store-data.js";
 
 const ISSUE_BODY = `### WhatsApp / telefone
 
@@ -129,6 +122,20 @@ test("validatePatch: flags bad phone, instagram, state and zip", () => {
     validatePatch(normalizePatch({ phone: "(37) 99999-9999", instagram: "@loja", address: { state: "mg", zip: "30100000" } })),
     []
   );
+});
+
+test("validatePatch: flags empty fields and bad hours", () => {
+  const errors = validatePatch(
+    normalizePatch({
+      phone: "",
+      instagram: "",
+      address: { street: "", state: "", zip: "" },
+      hours: { 1: ["22:00", "09:00"], 2: ["", ""], 3: null }
+    })
+  );
+  assert.equal(errors.length, 7);
+  assert.ok(errors.some((error) => error.includes("Horário de Segunda")));
+  assert.ok(errors.some((error) => error.includes("Horário de Terça")));
 });
 
 test("renderDataFile: current data.js is already in canonical form", async () => {
