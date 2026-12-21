@@ -87,7 +87,7 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.ok(out.includes(street));
     assert.ok(out.includes(`${city} — ${state}`));
     assert.ok(out.includes(zip));
-    assert.match(out, /Aberta agora|Fechada agora|Consulte os horários pelo Google Maps/);
+    assert.match(out, /Aberta agora|Fechada agora|Abre hoje às \d{2}:\d{2}|Consulte os horários pelo Google Maps/);
     assert.ok(out.includes(buildHoursTable(STORE.hours)));
     assert.ok(out.includes(`q=${encodeURIComponent(addressQuery(STORE.address))}`));
     assert.doesNotMatch(out, /storeRating/);
