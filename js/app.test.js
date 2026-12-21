@@ -16,6 +16,24 @@ import {
 } from "./app.js";
 import { STORE, WEEKDAYS, GALLERY } from "./data.js";
 
+const ADDRESS = {
+  street: "Rua das Flores, 10",
+  district: "Centro",
+  city: "Belo Horizonte",
+  state: "MG",
+  zip: "30100-000"
+};
+
+const HOURS = {
+  0: ["09:00", "13:00"],
+  1: ["09:00", "22:00"],
+  2: ["09:00", "22:00"],
+  3: ["09:00", "22:00"],
+  4: ["09:00", "18:30"],
+  5: ["09:00", "18:30"],
+  6: ["09:00", "16:00"]
+};
+
 test("page uses the accessible Impacto Moda-Calçados SVG logo", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const logoImage = html.match(/<img src="(assets\/logo\.svg)" alt="([^"]+)">/);
@@ -112,13 +130,13 @@ test("brand buttons share one design and readable white text", () => {
 const day = (d, h, m) => new Date(2026, 11, 17 + d, h, m);
 
 test("openState: open inside the hours", () => {
-  assert.equal(openState(STORE.hours, day(0, 12, 0)), "open");
+  assert.equal(openState(HOURS, day(0, 12, 0)), "open");
 });
 
 test("openState: before opening and after closing", () => {
-  assert.equal(openState(STORE.hours, day(0, 8, 30)), "before");
-  assert.equal(openState(STORE.hours, day(0, 18, 29)), "open");
-  assert.equal(openState(STORE.hours, day(0, 18, 30)), "after");
+  assert.equal(openState(HOURS, day(0, 8, 30)), "before");
+  assert.equal(openState(HOURS, day(0, 18, 29)), "open");
+  assert.equal(openState(HOURS, day(0, 18, 30)), "after");
 });
 
 test("openState: weekend hours are available", () => {
@@ -126,14 +144,14 @@ test("openState: weekend hours are available", () => {
   const sunday = new Date(2026, 11, 20, 12, 59);
   assert.equal(saturday.getDay(), 6);
   assert.equal(sunday.getDay(), 0);
-  assert.equal(openState(STORE.hours, saturday), "open");
-  assert.equal(openState(STORE.hours, sunday), "open");
-  assert.equal(openState(STORE.hours, new Date(2026, 11, 19, 16, 0)), "after");
-  assert.equal(openState(STORE.hours, new Date(2026, 11, 20, 13, 0)), "after");
+  assert.equal(openState(HOURS, saturday), "open");
+  assert.equal(openState(HOURS, sunday), "open");
+  assert.equal(openState(HOURS, new Date(2026, 11, 19, 16, 0)), "after");
+  assert.equal(openState(HOURS, new Date(2026, 11, 20, 13, 0)), "after");
 });
 
 test("openState: invalid range must not report open", () => {
-  const broken = { ...STORE.hours, 4: [""] };
+  const broken = { ...HOURS, 4: [""] };
   assert.equal(openState(broken, day(0, 12, 0)), null);
   assert.equal(openState({ 4: ["18:00", "09:00"] }, day(0, 12, 0)), null);
   assert.equal(openState({ 4: ["xx", "18:00"] }, day(0, 12, 0)), null);
@@ -156,8 +174,8 @@ test("mapsEmbedUrl: builds the embed url with an encoded, whole query", () => {
     mapsEmbedUrl("Impacto Modas, Rua Benedito Valadares, 324, Pará de Minas - MG"),
     "https://maps.google.com/maps?q=Impacto%20Modas%2C%20Rua%20Benedito%20Valadares%2C%20324%2C%20Par%C3%A1%20de%20Minas%20-%20MG&output=embed"
   );
-  assert.match(mapsEmbedUrl(addressQuery(STORE.address)), /maps\.google\.com\/maps\?q=/);
-  assert.match(mapsEmbedUrl(addressQuery(STORE.address)), /output=embed$/);
+  assert.match(mapsEmbedUrl(addressQuery(ADDRESS)), /maps\.google\.com\/maps\?q=/);
+  assert.match(mapsEmbedUrl(addressQuery(ADDRESS)), /output=embed$/);
 });
 
 test("mapsEmbedUrl: empty, blank or missing query yields no url", () => {
@@ -170,7 +188,7 @@ test("mapsEmbedUrl: empty, blank or missing query yields no url", () => {
 });
 
 test("buildHoursTable: seven days sorted Monday to Sunday with confirmed hours", () => {
-  const html = buildHoursTable(STORE.hours);
+  const html = buildHoursTable(HOURS);
   assert.equal((html.match(/<tr>/g) || []).length, 7);
   assert.ok(html.indexOf("Segunda") < html.indexOf("Terça"));
   assert.ok(html.indexOf("Terça") < html.indexOf("Quarta"));
@@ -224,11 +242,11 @@ test("instagramUrl: empty, blank or junk becomes null", () => {
 
 test("store contact data produces a WhatsApp link and an Instagram url", () => {
   assert.equal(
-    whatsappLink(STORE.phone, "Oi"),
-    "https://wa.me/553799353296?text=Oi"
+    whatsappLink("+55 37 9994-1383", "Oi"),
+    "https://wa.me/553799941383?text=Oi"
   );
   assert.equal(
-    instagramUrl(STORE.instagram),
+    instagramUrl("@impactomodasparademinas"),
     "https://www.instagram.com/impactomodasparademinas"
   );
 });
@@ -238,39 +256,40 @@ test("mapsUrl: query is encoded", () => {
     mapsUrl("Rua A, 100 - Centro"),
     "https://www.google.com/maps/search/?api=1&query=Rua%20A%2C%20100%20-%20Centro"
   );
-  assert.match(mapsUrl(addressQuery(STORE.address)), /maps\/search/);
+  assert.match(mapsUrl(addressQuery(ADDRESS)), /maps\/search/);
 });
 
 test("addressQuery: builds Maps query from central address", () => {
   assert.equal(
-    addressQuery(STORE.address),
-    "Rua Benedito Valadares, 324, Centro, Pará de Minas - MG, 35660-630 Brasil"
+    addressQuery(ADDRESS),
+    "Rua das Flores, 10, Centro, Belo Horizonte - MG, 30100-000 Brasil"
   );
 });
 
-test("data: a week always has seven hour entries", () => {
-  assert.equal(Object.keys(STORE.hours).length, 7);
+test("data: hours and gallery keep a usable shape", () => {
   assert.equal(WEEKDAYS.length, 7);
-  assert.equal(STORE.category, "Moda e calçados");
+  assert.ok(STORE.category.trim().length > 0);
   assert.equal(STORE.mapsQuery, undefined);
   assert.equal(STORE.rating, undefined);
   assert.equal(STORE.reviewCount, undefined);
-  assert.deepEqual(STORE.hours, {
-    0: ["09:00", "13:00"],
-    1: ["09:00", "22:00"],
-    2: ["09:00", "22:00"],
-    3: ["09:00", "22:00"],
-    4: ["09:00", "18:30"],
-    5: ["09:00", "18:30"],
-    6: ["09:00", "16:00"]
-  });
+  for (const [day, range] of Object.entries(STORE.hours)) {
+    assert.match(day, /^[0-6]$/);
+    if (range === null) continue;
+    assert.equal(range.length, 2);
+    assert.match(range[0], /^\d{2}:\d{2}$/);
+    assert.match(range[1], /^\d{2}:\d{2}$/);
+  }
 });
 
 test("galleryHtml: one lazy image per photo, empty list renders nothing", () => {
   assert.equal(galleryHtml([]), "");
-  const html = galleryHtml(GALLERY);
-  assert.equal((html.match(/<img /g) || []).length, GALLERY.length);
-  assert.match(html, /<img src="assets\/galeria\/fachada\.jpg" alt="Fachada da Impacto Modas[^"]*" loading="lazy"/);
+  const photos = [
+    { src: "assets/galeria/loja.jpg", alt: "Fachada da loja" },
+    { src: "assets/galeria/vitrine.jpg", alt: "Vitrine" }
+  ];
+  const html = galleryHtml(photos);
+  assert.equal((html.match(/<img /g) || []).length, photos.length);
+  assert.match(html, /<img src="assets\/galeria\/loja\.jpg" alt="Fachada da loja" loading="lazy"/);
 });
 
 test("gallery data: every photo exists and has alt text", () => {

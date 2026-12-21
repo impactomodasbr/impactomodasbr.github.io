@@ -6,8 +6,11 @@ import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { readFileSync } from "node:fs";
 import http from "node:http";
+import { STORE, GALLERY } from "./data.js";
+import { addressQuery, buildHoursTable, instagramUrl, whatsappLink } from "./app.js";
 
 const run = promisify(execFile);
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const BROWSERS = [
   process.env.CHROMIUM,
@@ -77,27 +80,26 @@ test("browser render: page loads and JS populates DOM", async (t) => {
       return;
     }
 
-    assert.match(out, /Rua Benedito Valadares, 324/);
-    assert.match(out, /Pará de Minas — MG/);
-    assert.match(out, /35660-630/);
+    const { street, city, state, zip } = STORE.address;
+    const wa = whatsappLink(STORE.phone, "").split("?")[0];
+    const ig = instagramUrl(STORE.instagram);
+
+    assert.ok(out.includes(street));
+    assert.ok(out.includes(`${city} — ${state}`));
+    assert.ok(out.includes(zip));
     assert.match(out, /Aberta agora|Fechada agora|Consulte os horários pelo Google Maps/);
-    assert.match(out, /Domingo<\/th>/);
-    assert.match(out, /Segunda<\/th>/);
-    assert.match(out, /Sábado<\/th>/);
-    assert.ok(out.indexOf("Segunda</th>") < out.indexOf("Domingo</th>"));
-    assert.match(out, /Segunda<\/th><td>09:00 às 22:00/);
-    assert.match(out, /Domingo<\/th><td>09:00 às 13:00/);
-    assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Rua%20Benedito%20Valadares/);
+    assert.ok(out.includes(buildHoursTable(STORE.hours)));
+    assert.ok(out.includes(`q=${encodeURIComponent(addressQuery(STORE.address))}`));
     assert.doesNotMatch(out, /storeRating/);
-    assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799353296\?text=/);
+    assert.match(out, new RegExp(`id="whatsBtn"[^>]*href="${escapeRegExp(wa)}\\?text=`));
     assert.doesNotMatch(out, /id="whatsBtn"[^>]*hidden/);
-    assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799353296/);
-    assert.match(out, /Instagram: <a href="https:\/\/www\.instagram\.com\/impactomodasparademinas">@impactomodasparademinas<\/a>/);
-    assert.match(out, /id="galleryGrid"[^>]*><img src="assets\/galeria\/fachada\.jpg"/);
-    assert.equal((out.match(/<img src="assets\/galeria\/[\w-]+\.jpg"/g) || []).length, 6);
+    assert.match(out, new RegExp(`WhatsApp: <a href="${escapeRegExp(wa)}\\?text=`));
+    assert.match(out, new RegExp(`Instagram: <a href="${escapeRegExp(ig)}">${escapeRegExp(STORE.instagram)}</a>`));
+    assert.match(out, /id="galleryGrid"[^>]*><img src="assets\/galeria\/[\w-]+\.jpg"/);
+    assert.equal((out.match(/<img src="assets\/galeria\/[\w-]+\.jpg"/g) || []).length, GALLERY.length);
     assert.match(out, /class="btn maps" id="routeBtn"[^>]*>\s*<svg[^>]*>[\s\S]*?Ver rota no Maps/);
-    assert.match(out, /class="btn whatsapp" id="whatsBtn" href="https:\/\/wa\.me\/553799353296\?text=[^"]*">\s*<svg[^>]*>[\s\S]*?Falar no WhatsApp/);
-    assert.match(out, /class="btn instagram gallery-cta" id="galleryInstagram" href="https:\/\/www\.instagram\.com\/impactomodasparademinas">\s*<svg[^>]*>[\s\S]*?Veja mais fotos no Instagram\s*<\/a>/);
+    assert.match(out, new RegExp(`class="btn whatsapp" id="whatsBtn" href="${escapeRegExp(wa)}\\?text=[^"]*">\\s*<svg[^>]*>[\\s\\S]*?Falar no WhatsApp`));
+    assert.match(out, new RegExp(`id="galleryInstagram" href="${escapeRegExp(ig)}"`));
     assert.doesNotMatch(out, /id="galleryInstagram"[^>]*hidden/);
   } finally {
     server.close();
