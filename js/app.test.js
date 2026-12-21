@@ -225,7 +225,7 @@ test("instagramUrl: empty, blank or junk becomes null", () => {
 test("store contact data produces a WhatsApp link and an Instagram url", () => {
   assert.equal(
     whatsappLink(STORE.phone, "Oi"),
-    "https://wa.me/553799941383?text=Oi"
+    "https://wa.me/553799353296?text=Oi"
   );
   assert.equal(
     instagramUrl(STORE.instagram),

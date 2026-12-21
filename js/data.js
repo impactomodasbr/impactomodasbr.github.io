@@ -1,7 +1,7 @@
 export const STORE = {
   name: "Impacto Modas",
   category: "Moda e calçados",
-  phone: "+55 37 9994-1383",
+  phone: "+55 37 9935-3296",
   instagram: "@impactomodasparademinas",
   address: {
     street: "Rua Benedito Valadares, 324",

@@ -89,14 +89,14 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.match(out, /Domingo<\/th><td>09:00 às 13:00/);
     assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Rua%20Benedito%20Valadares/);
     assert.doesNotMatch(out, /storeRating/);
-    assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799941383\?text=/);
+    assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799353296\?text=/);
     assert.doesNotMatch(out, /id="whatsBtn"[^>]*hidden/);
-    assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799941383/);
+    assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799353296/);
     assert.match(out, /Instagram: <a href="https:\/\/www\.instagram\.com\/impactomodasparademinas">@impactomodasparademinas<\/a>/);
     assert.match(out, /id="galleryGrid"[^>]*><img src="assets\/galeria\/fachada\.jpg"/);
     assert.equal((out.match(/<img src="assets\/galeria\/[\w-]+\.jpg"/g) || []).length, 6);
     assert.match(out, /class="btn maps" id="routeBtn"[^>]*>\s*<svg[^>]*>[\s\S]*?Ver rota no Maps/);
-    assert.match(out, /class="btn whatsapp" id="whatsBtn" href="https:\/\/wa\.me\/553799941383\?text=[^"]*">\s*<svg[^>]*>[\s\S]*?Falar no WhatsApp/);
+    assert.match(out, /class="btn whatsapp" id="whatsBtn" href="https:\/\/wa\.me\/553799353296\?text=[^"]*">\s*<svg[^>]*>[\s\S]*?Falar no WhatsApp/);
     assert.match(out, /class="btn instagram gallery-cta" id="galleryInstagram" href="https:\/\/www\.instagram\.com\/impactomodasparademinas">\s*<svg[^>]*>[\s\S]*?Veja mais fotos no Instagram\s*<\/a>/);
     assert.doesNotMatch(out, /id="galleryInstagram"[^>]*hidden/);
   } finally {
