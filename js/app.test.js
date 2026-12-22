@@ -139,7 +139,6 @@ test("instagramUrl: empty, blank or junk becomes null", () => {
   assert.equal(instagramUrl("   "), null);
   assert.equal(instagramUrl(undefined), null);
   assert.equal(instagramUrl(null), null);
-  // A handle cannot carry a path or a scheme: that would build a bogus url.
   assert.equal(instagramUrl("@impacto/moda"), null);
   assert.equal(instagramUrl("https://instagram.com/impacto"), null);
 });

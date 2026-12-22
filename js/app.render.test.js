@@ -63,10 +63,8 @@ test("browser render: page loads and JS populates DOM", async (t) => {
     assert.match(out, /id="storeCategory">MODA E CALÇADOS/);
     assert.match(out, /id="mapsEmbed"[^>]*src="https:\/\/maps\.google\.com\/maps\?q=Impacto/);
     assert.notMatch(out, /storeRating/);
-    // WhatsApp button is visible and points to the store number.
     assert.match(out, /id="whatsBtn"[^>]*href="https:\/\/wa\.me\/553799941383\?text=/);
     assert.doesNotMatch(out, /id="whatsBtn"[^>]*hidden/);
-    // Contact card lists WhatsApp and Instagram, both as links.
     assert.match(out, /id="contactInfo"[^>]*>[\s\S]*WhatsApp: <a href="https:\/\/wa\.me\/553799941383/);
     assert.match(out, /Instagram: <a href="https:\/\/www\.instagram\.com\/impactomodasparademinas">@impactomodasparademinas<\/a>/);
   } finally {

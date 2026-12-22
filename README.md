@@ -2,12 +2,6 @@
 
 # Impacto Modas — site
 
-<<<<<<< Updated upstream
-=======
-<<<<<<< Updated upstream
-Created in [T3 Code](https://t3.codes).
-=======
->>>>>>> Stashed changes
 Site estático de apresentação da loja. Sem build, sem dependências.
 
 ## Estrutura
@@ -40,16 +34,4 @@ node --test js/app.test.js
 
 O dono da loja precisa confirmar; enquanto isso o site não mente:
 
-<<<<<<< Updated upstream
-- **Telefone/WhatsApp** — campo `phone` em `js/data.js` está vazio, então o botão do WhatsApp fica oculto.
 - **Horários** — seg a sex `09:00–18:00` é estimativa; sábado e domingo estão `null` e aparecem como "Não informado".
-- **Instagram** — campo `instagram` ainda não usado na interface.
-=======
-- **Horários** — seg a sex `09:00–18:00` é estimativa; sábado e domingo estão `null` e aparecem como "Não informado".
-
-Confirms já feitos:
-
-- **Telefone/WhatsApp** — `+55 37 9994-1383` (botão visível no site).
-- **Instagram** — `@impactomodasparademinas` (link na seção "Telefone e redes").
->>>>>>> Stashed changes
->>>>>>> Stashed changes
